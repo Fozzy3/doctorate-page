@@ -7,11 +7,12 @@
  * su página y que los documentos lleven el título humano del enlace.
  */
 import assert from 'node:assert/strict';
-import { trocear, porSecciones, paginaDe, titulosDeDocumentos, aplanar, idDe, diferencia, pedir, ESQUEMA_D1, insercionesD1 } from './indexar-rag.ts';
+import { trocear, porSecciones, paginaDe, titulosDeDocumentos, aplanar, idDe, diferencia, pedir, ESQUEMA_D1, insercionesD1, textoDeMarkdown } from './indexar-rag.ts';
+import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { mdChat, fuentesCitadas } from '../src/lib/md-chat.ts';
 import { actaDe } from '../src/lib/acta.ts';
-import { deltasSSE, validarCuerpo, priorizar, armarContexto, consultaFts, sumarPalabras, BUSCAR_SQL } from '../functions/api/chat.ts';
+import { deltasSSE, validarCuerpo, priorizar, armarContexto, consultaFts, sumarPalabras, BUSCAR_SQL, pideUltimasActas, actasRecientes, ACTAS_SQL, onRequestPost } from '../functions/api/chat.ts';
 
 // ── trocear ─────────────────────────────────────────────────────────────────
 
@@ -291,5 +292,116 @@ assert.equal(buscar(consultaFts('¿qué pasó el 23 de agosto de 2018?'))[0], fi
 db.prepare('DELETE FROM trozos WHERE id IN (?)').run('a1');
 assert.ok(!buscar(consultaFts('Tarazona')).length, 'borrar la fila la saca del índice de texto');
 assert.equal(insercionesD1(Array.from({ length: 60 }, (_, i) => ({ ...filas[0], id: `x${i}` }))).length, 3, '25 filas (100 parámetros) por sentencia');
+
+// ── últimas actas: el embedding no entiende "últimas" ──────────────────────
+for (const p of [
+  'cuales son las ultimas actas?',
+  '¿Cuál es el acta más reciente?',
+  'Última acta del consejo',
+  'ÚLTIMAS ACTAS',
+  'muéstrame las actas recientes',
+  'cual fue la ultima acta',
+  'actas más recientes del consejo curricular',
+  '¿y la última acta?',
+  '¿cuál fue la última acta de 2018?',
+])
+  assert.ok(pideUltimasActas(p), `pide las últimas: ${p}`);
+for (const p of [
+  '¿qué pasó en el acta 14 de 2018?',
+  'Acta No. 21 de 2026, la última',
+  '¿cuáles son los últimos requisitos?',
+  '¿Qué es un acta de grado?',
+  'recientemente se aprobó el reglamento',
+  '¿cuándo se actualizó el calendario por última vez?',
+  'contacto del programa',
+])
+  assert.ok(!pideUltimasActas(p), `no pide las últimas: ${p}`);
+const pagina = (texto: string) => ({ url: '/actas-de-consejo/', titulo: 'Actas de Consejo', texto });
+// Como quedan en D1: trocear() deja todo en una línea
+const reciente = actasRecientes([
+  pagina('Actas de Consejo ## Actas 2020 - Acta 001 2020'),
+  pagina('Actas de Consejo Archivo de actas. ## Actas 2026 - Acta 001 2026 - Acta 009-Ext 2026 - Acta 021 2026 ## Actas 2025 - Acta 030 2025'),
+]);
+assert.equal(reciente?.url, '/actas-de-consejo/');
+assert.match(reciente!.texto, /Acta 021 2026, Acta 009-Ext 2026, Acta 001 2026\./, 'solo el año más nuevo, de la más nueva a la más vieja');
+assert.equal(actasRecientes([]), undefined, 'sin la página no inventa nada');
+assert.match(actasRecientes([pagina('## Actas 2026\n\n- Acta 001 2026\n- Acta 002 2026')])!.texto, /Acta 002 2026, Acta 001 2026\./, 'también con saltos de línea');
+assert.match(actasRecientes([pagina('## Actas 2027 ## Actas 2026 - Acta 001 2026')])!.texto, /\(año 2026\)/, 'un año sin actas no cuenta');
+const dos = actasRecientes([pagina('## Actas 2026 - Acta 001 2026 - Acta 002 2026'), pagina('## Actas 2026 - Acta 001 2026 - Acta 002 2026')])!;
+assert.equal(dos.texto.match(/Acta 00/g)?.length, 2, 'trozos solapados no repiten actas');
+assert.match(actasRecientes([pagina('## Actas 2026 - Acta 001 2026 ## Actas 2018 - Acta 001 2018 - Acta 014 2018')], 2018)!.texto, /\(año 2018\).*Acta 014 2018, Acta 001 2018\./, 'con año, las de ese año');
+assert.equal(actasRecientes([pagina('## Actas 2026 - Acta 001 2026')], 1999), undefined, 'año sin actas: búsqueda normal');
+
+// Con la página real, troceada como el indexador y guardada en SQLite (= D1)
+const real = textoDeMarkdown(readFileSync('src/content/paginas/actas-de-consejo.md', 'utf8'));
+const filasActas = porSecciones(real.cuerpo.trim()).flatMap((s, i) =>
+  trocear(`${real.titulo}\n${s}`).map((t, j) => ({ id: `p${i}-${j}`, url: '/actas-de-consejo/', titulo: real.titulo, texto: t.texto }))
+);
+for (const { sql, params } of insercionesD1(filasActas)) db.prepare(sql).run(...params);
+const deD1 = db.prepare(ACTAS_SQL).all('/actas-de-consejo/') as { url: string; titulo: string; texto: string }[];
+assert.equal(deD1.length, filasActas.length, 'ACTAS_SQL trae todos los trozos de la página');
+const hoy = actasRecientes(deD1)!.texto;
+assert.match(hoy, /: Acta 021 2026, Acta 020 2026, Acta 019 2026,/, 'real: las tres más nuevas primero');
+assert.equal(hoy.match(/Acta \S+ 2026/g)?.length, 21, 'real: las 21 de 2026');
+assert.doesNotMatch(hoy, /2025/, 'real: nada de otros años');
+assert.match(actasRecientes(deD1, 2018)!.texto, /\(año 2018\).*: Acta 022 2018, Acta 021 2018,/, 'real: 2018, de la 022 hacia atrás');
+
+// ── /api/chat de punta a punta: Vectorize y DeepInfra falsos, D1 = SQLite ────
+const enviados: string[] = [];
+globalThis.fetch = (async (url: string, init: RequestInit) => {
+  if (url.endsWith('/embeddings')) return Response.json({ data: [{ embedding: [0] }] });
+  enviados.push(String(init.body));
+  return new Response('data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n');
+}) as typeof fetch;
+const actaVieja = { url: '/documentos/2024/acta18.pdf#page=1', titulo: 'Acta 018 2024', texto: 'ACTA No. 18-2024' };
+const filtros: unknown[] = [];
+const sqls: string[] = [];
+const envChat = (d1: 'ok' | 'falla' | 'sin') => ({
+  DEEPINFRA_API_KEY: 'x',
+  VECTORIZE: { query: async (_v: number[], o: { filter?: unknown }) => (filtros.push(o.filter), { matches: [{ id: '1', score: 0.6, metadata: actaVieja }] }) },
+  ...(d1 !== 'sin' && {
+    RAG_TEXTO: {
+      prepare: (sql: string) => ({
+        bind: (...v: string[]) => ({
+          all: async () => {
+            sqls.push(sql);
+            if (d1 === 'falla') throw new Error('D1 caído');
+            return { results: db.prepare(sql).all(...v) as { url: string; titulo: string; texto: string }[] };
+          },
+        }),
+      }),
+    },
+  }),
+});
+const preguntar = async (pregunta: string, d1: 'ok' | 'falla' | 'sin' = 'ok') => {
+  enviados.length = filtros.length = sqls.length = 0;
+  const r = await onRequestPost({
+    request: new Request('https://sitio.test/api/chat', { method: 'POST', headers: { Origin: 'https://sitio.test' }, body: JSON.stringify({ pregunta }) }),
+    env: envChat(d1) as never,
+  });
+  const texto = await r.text();
+  const prompt = enviados.length ? JSON.parse(enviados[0]).messages.at(-1).content : '';
+  return { estado: r.status, texto, prompt, fuentes: JSON.parse(decodeURIComponent(r.headers.get('X-Fuentes') ?? '[]')) as { url: string }[] };
+};
+
+let r = await preguntar('cuales son las ultimas actas?');
+assert.equal(r.estado, 200);
+assert.equal(r.texto, 'ok', 'el stream llega al cliente');
+assert.match(r.prompt, /^Fragmentos:\n### Actas de Consejo — \/actas-de-consejo\/\nActas más recientes .*: Acta 021 2026,/, 'la lista va primera en el prompt');
+assert.ok(r.prompt.includes(actaVieja.titulo), 'lo de Vectorize sigue entrando');
+assert.equal(r.fuentes[0].url, '/actas-de-consejo/', 'la página de actas es la primera fuente');
+r = await preguntar('¿cuál fue la última acta de 2018?');
+assert.match(r.prompt, /Actas más recientes del Consejo Curricular \(año 2018\)/, 'con año en la pregunta, las de ese año');
+r = await preguntar('¿Cuáles son los requisitos de admisión?');
+assert.ok(!sqls.includes(ACTAS_SQL), 'otras preguntas no leen la página de actas');
+assert.doesNotMatch(r.prompt, /Actas más recientes/);
+r = await preguntar('¿qué pasó en el acta 14 de 2018?');
+assert.deepEqual(filtros, [{ acta: '14-2018' }], 'con número va solo por su filtro');
+assert.doesNotMatch(r.prompt, /Actas más recientes/);
+r = await preguntar('cuales son las ultimas actas?', 'falla');
+assert.equal(r.estado, 200, 'si D1 falla, responde igual');
+assert.doesNotMatch(r.prompt, /Actas más recientes/);
+r = await preguntar('cuales son las ultimas actas?', 'sin');
+assert.equal(r.estado, 200, 'sin D1, responde igual');
 
 console.log('probar-rag: OK');

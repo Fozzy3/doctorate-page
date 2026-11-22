@@ -97,6 +97,31 @@ export function consultaFts(pregunta: string): string {
 export const BUSCAR_SQL =
   'SELECT t.url, t.titulo, t.texto FROM trozos_fts JOIN trozos t ON t.rowid = trozos_fts.rowid WHERE trozos_fts MATCH ? ORDER BY bm25(trozos_fts) LIMIT 10';
 
+// "¿Cuáles son las últimas actas?": el embedding no entiende "últimas" y traía
+// actas viejas distintas en cada intento. La lista sale de la página de actas
+// (sus trozos en D1) y entra primera. ponytail: solo "último/reciente".
+// Sin \b antes de [uú]: el \b de JS no ve la "Ú" como letra.
+export const pideUltimasActas = (p: string) => /\bactas?\b/i.test(p) && /[uú]ltim|recient/i.test(p) && !actaDe(p);
+
+export const ACTAS_SQL = 'SELECT url, titulo, texto FROM trozos WHERE url = ?';
+
+/** Trozos de /actas-de-consejo/ → uno con las actas de `anio` (o del año más
+ *  nuevo), de la más nueva a la más vieja (la página las lista al revés). En
+ *  D1 el trozo va en una línea: "## Actas 2026 - Acta 001 2026 - Acta 009-Ext 2026 …" */
+export function actasRecientes(trozos: Trozo[], anioPedido?: number): Trozo | undefined {
+  const seccion = [...trozos.map((t) => t.texto).join(' ').matchAll(/## Actas (\d{4})\s+([^#]*)/g)]
+    .map((m) => ({ anio: +m[1], actas: m[2].split(/(?:^|\s)-\s+/).map((a) => a.trim()).filter(Boolean) }))
+    .filter((s) => s.actas.length && (!anioPedido || s.anio === anioPedido))
+    .sort((a, b) => b.anio - a.anio)[0];
+  if (!seccion) return undefined;
+  const { anio, actas } = seccion;
+  return {
+    url: '/actas-de-consejo/',
+    titulo: 'Actas de Consejo',
+    texto: `Actas más recientes del Consejo Curricular (año ${anio}), de la más nueva a la más vieja: ${actas.reverse().join(', ')}.`,
+  };
+}
+
 export const SISTEMA = `Eres el asistente virtual del Doctorado en Ingeniería de la Universidad Distrital Francisco José de Caldas (Bogotá, Colombia).
 Reglas:
 - Responde en español, claro y breve, SOLO con la información de los fragmentos de documentos oficiales que recibes en cada pregunta.
@@ -207,15 +232,28 @@ const responder = async ({ request, env }: { request: Request; env: Env }) => {
       return [];
     }
   };
+  const ultimas = async () => {
+    if (!pideUltimasActas(pregunta) || !env.RAG_TEXTO) return undefined;
+    try {
+      // "la última acta de 2018": las de ese año
+      const anio = Number(pregunta.match(/\b(?:19|20)\d{2}\b/)?.[0]) || undefined;
+      return actasRecientes((await env.RAG_TEXTO.prepare(ACTAS_SQL).bind('/actas-de-consejo/').all()).results, anio);
+    } catch {
+      return undefined;
+    }
+  };
   const acta = actaDe(pregunta);
   let matches = acta ? await consulta(TOP_K, { acta }) : [];
   let palabras: Trozo[] = [];
+  let recientes: Trozo | undefined;
   if (!matches.length) {
-    const [general, paginas, fts] = await Promise.all([consulta(CANDIDATOS), consulta(RESERVA_PAGINAS, { tipo: 'pagina' }), porPalabras()]);
+    const [general, paginas, fts, r] = await Promise.all([consulta(CANDIDATOS), consulta(RESERVA_PAGINAS, { tipo: 'pagina' }), porPalabras(), ultimas()]);
     matches = [...general, ...paginas];
     palabras = fts;
+    recientes = r;
   }
   const trozos = sumarPalabras(priorizar(matches, TOP_K), palabras, TOP_K + RESERVA_PALABRAS);
+  if (recientes) trozos.unshift({ ...recientes, puntaje: 1 });
   const t2 = Date.now();
 
   const contexto = armarContexto(trozos);

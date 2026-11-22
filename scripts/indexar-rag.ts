@@ -180,7 +180,7 @@ const archivos = (dir: string, re: RegExp): string[] =>
     .sort();
 
 /** Markdown/MDX → texto: sin frontmatter, imports, etiquetas ni URLs de enlaces. */
-function textoDeMarkdown(crudo: string): { titulo: string; cuerpo: string } {
+export function textoDeMarkdown(crudo: string): { titulo: string; cuerpo: string } {
   const fm = crudo.match(/^---\n([\s\S]*?)\n---\n?/);
   const titulo = fm?.[1].match(/^title:\s*['"]?(.*?)['"]?\s*$/m)?.[1] ?? '';
   const cuerpo = crudo
