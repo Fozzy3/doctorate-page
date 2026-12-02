@@ -6,9 +6,12 @@
  *
  *   <CanalCiencia titulo="Canal del doctorado" />
  *
- * ponytail: mismo programa, no mismo segundo — cada visitante arranca la
- * playlist donde el navegador la deje. La sincronía exacta necesitaría un
- * emisor propio 24/7 en otra máquina.
+ * El punto de entrada también sale del reloj: quien llega a mitad del bloque
+ * cae a mitad de la playlist, no en el primer video. YouTube encadena solo el
+ * siguiente cuando uno termina.
+ *
+ * ponytail: sin API de YouTube, así que el minuto exacto es una estimación
+ * (EPISODIO). La sincronía al segundo necesitaría un emisor propio 24/7.
  */
 import { PROGRAMACION, PARRILLA, CATALOGO, DIAS, HORAS, peso } from '../../data/programacion';
 
@@ -56,14 +59,14 @@ const totalProgramas = new Set(PROGRAMACION.map((f) => f.playlist)).size;
       <span class="canal-fuente" data-ahora-fuente></span>
     </p>
     <p class="canal-sinopsis" data-ahora-sinopsis></p>
+    <p class="canal-video-titulo" hidden>
+      <span class="canal-video-etiqueta">Al aire</span>
+      <span data-ahora-video></span>
+    </p>
   </div>
 
   <div class="canal-marco">
-    <iframe
-      title={titulo}
-      loading="lazy"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      allowfullscreen></iframe>
+    <div class="canal-video"></div>
   </div>
 
   <p class="canal-luego" hidden>A continuación, <strong data-luego></strong></p>
@@ -138,10 +141,12 @@ const totalProgramas = new Set(PROGRAMACION.map((f) => f.playlist)).size;
   <p class="canal-credito" hidden={compacto}>
     Emisión sin ánimo de lucro de material publicado por sus autores en sus canales
     oficiales de YouTube: <a href="https://ocw.mit.edu/">MIT OpenCourseWare</a>,
+    <a href="https://www.stanford.edu/">Stanford University</a>,
     <a href="https://www.webofstories.com/">Web of Stories</a>,
     <a href="https://computerhistory.org/">Computer History Museum</a>,
     <a href="https://www.rigb.org/">The Royal Institution</a>,
     <a href="https://www.nobelprize.org/">Nobel Prize</a>,
+    <a href="https://www.newscientist.com/">New Scientist</a>,
     <a href="https://www.ift.uam-csic.es/">Instituto de Física Teórica</a>,
     <a href="https://www.march.es/">Fundación Juan March</a> y otros. Los derechos
     pertenecen a sus autores.
@@ -149,15 +154,25 @@ const totalProgramas = new Set(PROGRAMACION.map((f) => f.playlist)).size;
 </section>
 
 <script>
-  import { franjaVigente, franjaSiguiente, peso } from '../../data/programacion';
+  import { franjaVigente, franjaSiguiente, peso, emisionEnCurso } from '../../data/programacion';
+  import type { Video, Franja } from '../../data/programacion';
+
+  // La API de YouTube se anuncia sola en window; no trae tipos propios
+  declare global {
+    interface Window {
+      YT?: any;
+      onYouTubeIframeAPIReady?: () => void;
+    }
+  }
 
   const seccion = document.querySelector<HTMLElement>('.canal');
-  const marco = seccion?.querySelector<HTMLIFrameElement>('.canal-marco iframe');
+  const hueco = seccion?.querySelector<HTMLElement>('.canal-video');
+  const marco = seccion?.querySelector<HTMLElement>('.canal-marco');
   const ahora = seccion?.querySelector<HTMLElement>('.canal-ahora');
   const luego = seccion?.querySelector<HTMLElement>('.canal-luego');
   const celdas = [...(seccion?.querySelectorAll<HTMLElement>('.franja') ?? [])];
 
-  /** Día (0-6) y hora (0-23) en Bogotá, sin importar dónde esté el visitante. */
+  /** Día y hora en Bogotá, sin importar dónde esté el visitante. */
   function bogota() {
     const partes = new Intl.DateTimeFormat('en-US', {
       timeZone: 'America/Bogota',
@@ -173,20 +188,111 @@ const totalProgramas = new Set(PROGRAMACION.map((f) => f.playlist)).size;
   }
 
   const hora12 = (h: number) => `${h % 12 === 0 ? 12 : h % 12}:00 ${h < 12 ? 'a.m.' : 'p.m.'}`;
+  const enSegundos = () => Math.floor(Date.now() / 1000);
 
-  // Se sigue por peso, no por elemento: en la portada no hay parrilla que marcar
-  let emitiendo: number | null = null;
+  // ── El reproductor ─────────────────────────────────────────────────────────
 
-  function sintonizar() {
-    if (!marco || !ahora || !luego) return;
+  // La API de YouTube se carga una sola vez, y solo cuando el canal se ve
+  let cargando: Promise<any> | null = null;
+  function api(): Promise<any> {
+    cargando ??= new Promise((listo) => {
+      if (window.YT?.Player) return listo(window.YT);
+      window.onYouTubeIframeAPIReady = () => listo(window.YT);
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      document.head.append(script);
+    });
+    return cargando;
+  }
 
-    const momento = bogota();
-    // Las mismas funciones que cubre scripts/probar-programacion.ts
-    const actual = franjaVigente(momento);
-    const siguiente = franjaSiguiente(momento);
-    const pesoActual = peso(actual.dia, actual.hora);
-    if (pesoActual === emitiendo) return; // no recargar el iframe en cada tic
-    emitiendo = pesoActual;
+  let player: any = null;
+  let cola: Video[] = [];
+  let indice = 0;
+  /** Videos caídos seguidos: corta el bucle si la emisión entera es inservible */
+  let saltos = 0;
+
+  async function poner(video: Video, start: number) {
+    if (!hueco) return;
+    const YT = await api();
+    mostrarVideo(video);
+
+    if (player?.loadVideoById) {
+      player.loadVideoById({ videoId: video.id, startSeconds: start });
+      return;
+    }
+
+    player = new YT.Player(hueco, {
+      // youtube-nocookie: sin cookies de seguimiento del visitante
+      host: 'https://www.youtube-nocookie.com',
+      videoId: video.id,
+      playerVars: { autoplay: 1, mute: 1, rel: 0, playsinline: 1, start },
+      events: {
+        // Los navegadores solo dejan arrancar solo si va en silencio
+        onReady: (e: any) => {
+          e.target.mute();
+          e.target.playVideo();
+        },
+        onStateChange: (e: any) => {
+          if (e.data === YT.PlayerState.PLAYING) saltos = 0;
+          // Encadenar al terminar es lo que hace que esto sea un canal
+          if (e.data === YT.PlayerState.ENDED) avanzar();
+        },
+        // Video borrado, privado o con la inserción bloqueada: pasa al siguiente
+        onError: () => avanzar(),
+      },
+    });
+  }
+
+  function avanzar() {
+    if (!cola.length) return;
+    if (++saltos > cola.length) return; // toda la emisión está caída: no insistir
+    indice = (indice + 1) % cola.length;
+    poner(cola[indice], 0);
+  }
+
+  /** El canal no espera a nadie: la posición sale del reloj, no de la visita. */
+  async function emitir(clave: string) {
+    try {
+      const respuesta = await fetch(`/emision/${clave}.json`);
+      if (!respuesta.ok) throw new Error(String(respuesta.status));
+      cola = (await respuesta.json()).videos;
+    } catch {
+      return; // sin datos de emisión el bloque se queda con el texto, sin video
+    }
+    const enCurso = emisionEnCurso(cola, enSegundos());
+    if (!enCurso) return;
+    saltos = 0;
+    indice = enCurso.indice;
+    poner(enCurso.video, enCurso.start);
+  }
+
+  /**
+   * Al volver a la pestaña, retomar donde va la emisión y no donde quedó el
+   * video pausado: un canal sigue andando aunque nadie lo mire.
+   */
+  function resincronizar() {
+    if (document.hidden || !cola.length || !player?.getCurrentTime) return;
+    const enCurso = emisionEnCurso(cola, enSegundos());
+    if (!enCurso) return;
+    if (enCurso.indice !== indice) {
+      indice = enCurso.indice;
+      poner(enCurso.video, enCurso.start);
+    } else if (Math.abs(player.getCurrentTime() - enCurso.start) > 60) {
+      player.seekTo(enCurso.start, true);
+    }
+  }
+
+  // ── La guía ────────────────────────────────────────────────────────────────
+
+  function mostrarVideo(video: Video) {
+    const linea = ahora?.querySelector<HTMLElement>('.canal-video-titulo');
+    if (!linea) return;
+    linea.querySelector('[data-ahora-video]')!.textContent = video.titulo;
+    linea.hidden = false;
+  }
+
+  function pintar(actual: Franja, siguiente: Franja, pesoActual: number) {
+    if (!ahora || !luego) return;
 
     // Resaltar la casilla en curso, si esta página muestra la guía completa
     for (const celda of celdas) {
@@ -195,11 +301,6 @@ const totalProgramas = new Set(PROGRAMACION.map((f) => f.playlist)).size;
       if (activa) celda.setAttribute('aria-current', 'true');
       else celda.removeAttribute('aria-current');
     }
-
-    // youtube-nocookie: sin cookies de seguimiento hasta que el visitante da play
-    marco.src =
-      `https://www.youtube-nocookie.com/embed/videoseries?list=${actual.playlist}` +
-      `&autoplay=1&mute=1&loop=1&rel=0`;
 
     ahora.querySelector('[data-ahora-titulo]')!.textContent = actual.titulo;
     ahora.querySelector('[data-ahora-fuente]')!.textContent = `— ${actual.fuente}`;
@@ -211,10 +312,46 @@ const totalProgramas = new Set(PROGRAMACION.map((f) => f.playlist)).size;
     luego.hidden = false;
   }
 
-  sintonizar();
-  // Un minuto basta: el cambio de franja es cada 3 horas y sintonizar() sale
-  // sin tocar el iframe mientras siga el mismo programa.
-  setInterval(sintonizar, 60_000);
+  // ── El tic ─────────────────────────────────────────────────────────────────
+
+  // Se sigue por peso, no por elemento: en la portada no hay parrilla que marcar
+  let emitiendo: number | null = null;
+  let alAire = false;
+
+  function tic() {
+    const momento = bogota();
+    // Las mismas funciones que cubre scripts/probar-programacion.ts
+    const actual = franjaVigente(momento);
+    const pesoActual = peso(actual.dia, actual.hora);
+    pintar(actual, franjaSiguiente(momento), pesoActual);
+
+    // Cambiar de programa solo al cambiar de franja, cada 3 horas
+    if (!alAire || pesoActual === emitiendo) return;
+    emitiendo = pesoActual;
+    emitir(actual.clave);
+  }
+
+  tic();
+  // Un minuto basta: el cambio de franja es cada 3 h y tic() sale sin tocar el
+  // reproductor mientras siga el mismo programa.
+  setInterval(tic, 60_000);
+  document.addEventListener('visibilitychange', resincronizar);
+
+  // YouTube no se carga hasta que el canal entra en pantalla: en la portada el
+  // bloque está a media página y no tiene por qué pesar en la primera carga.
+  if (marco) {
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        if (!entradas.some((e) => e.isIntersecting)) return;
+        observador.disconnect();
+        alAire = true;
+        emitiendo = null;
+        tic();
+      },
+      { rootMargin: '200px' }
+    );
+    observador.observe(marco);
+  }
 </script>
 
 <style>
@@ -309,12 +446,35 @@ const totalProgramas = new Set(PROGRAMACION.map((f) => f.playlist)).size;
     max-width: 65ch;
   }
 
+  /* El título del video concreto: lo que distingue un canal de un reproductor */
+  .canal-video-titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    margin: 0.35rem 0 0;
+    max-width: 65ch;
+  }
+
+  .canal-video-etiqueta {
+    flex: none;
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c-ink-soft);
+    border: 1px solid var(--c-line);
+    padding: 0.05rem 0.35rem;
+  }
+
   .canal-marco {
     aspect-ratio: 16 / 9;
     background: var(--c-ink);
   }
 
-  .canal-marco iframe {
+  /* El div lo reemplaza la API de YouTube por su propio iframe */
+  .canal-marco iframe,
+  .canal-video {
     width: 100%;
     height: 100%;
     border: 0;

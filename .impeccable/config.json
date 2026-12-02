@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/layouts/Base.astro"
+        ],
+        "createdAt": "2026-11-19T03:20:28.365Z",
+        "reason": "Claude: lightbox <img> en <dialog> recibe src por JS al abrir (preexistente, intencional)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,576 @@
+{
+ "a04-portada": {
+  "pdf": "5.Acuerdo_No_04_Febrero_14_de_2018.pdf",
+  "pages": [
+   1
+  ],
+  "total": 26,
+  "crops": [
+   {
+    "file": "a04-portada-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "a04-art17": {
+  "pdf": "5.Acuerdo_No_04_Febrero_14_de_2018.pdf",
+  "pages": [
+   10
+  ],
+  "total": 26,
+  "crops": [
+   {
+    "file": "a04-art17-p10.png",
+    "page": 10
+   }
+  ]
+ },
+ "a04-art50": {
+  "pdf": "5.Acuerdo_No_04_Febrero_14_de_2018.pdf",
+  "pages": [
+   23
+  ],
+  "total": 26,
+  "crops": [
+   {
+    "file": "a04-art50-p23.png",
+    "page": 23
+   }
+  ]
+ },
+ "a04-art51": {
+  "pdf": "5.Acuerdo_No_04_Febrero_14_de_2018.pdf",
+  "pages": [
+   23,
+   24
+  ],
+  "total": 26,
+  "crops": [
+   {
+    "file": "a04-art51-p23.png",
+    "page": 23
+   },
+   {
+    "file": "a04-art51-p24.png",
+    "page": 24
+   }
+  ]
+ },
+ "a04-art52": {
+  "pdf": "5.Acuerdo_No_04_Febrero_14_de_2018.pdf",
+  "pages": [
+   24
+  ],
+  "total": 26,
+  "crops": [
+   {
+    "file": "a04-art52-p24.png",
+    "page": 24
+   }
+  ]
+ },
+ "a04-art58": {
+  "pdf": "5.Acuerdo_No_04_Febrero_14_de_2018.pdf",
+  "pages": [
+   25
+  ],
+  "total": 26,
+  "crops": [
+   {
+    "file": "a04-art58-p25.png",
+    "page": 25
+   }
+  ]
+ },
+ "a01-portada": {
+  "pdf": "1.acu_2022-001.pdf",
+  "pages": [
+   1
+  ],
+  "total": 4,
+  "crops": [
+   {
+    "file": "a01-portada-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "a01-art1": {
+  "pdf": "1.acu_2022-001.pdf",
+  "pages": [
+   2
+  ],
+  "total": 4,
+  "crops": [
+   {
+    "file": "a01-art1-p2.png",
+    "page": 2
+   }
+  ]
+ },
+ "a01-art7": {
+  "pdf": "1.acu_2022-001.pdf",
+  "pages": [
+   3
+  ],
+  "total": 4,
+  "crops": [
+   {
+    "file": "a01-art7-p3.png",
+    "page": 3
+   }
+  ]
+ },
+ "a03-portada": {
+  "pdf": "Anexo_7-Reglamento_aprobado_doctoradoeningenieria1-1.pdf",
+  "pages": [
+   1
+  ],
+  "total": 20,
+  "crops": [
+   {
+    "file": "a03-portada-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "a03-art49": {
+  "pdf": "Anexo_7-Reglamento_aprobado_doctoradoeningenieria1-1.pdf",
+  "pages": [
+   18
+  ],
+  "total": 20,
+  "crops": [
+   {
+    "file": "a03-art49-p18.png",
+    "page": 18
+   }
+  ]
+ },
+ "e027-meritorio": {
+  "pdf": "Anexo_13-Acuerdo-027-1993-EST-CSU.pdf",
+  "pages": [
+   14
+  ],
+  "total": 26,
+  "crops": [
+   {
+    "file": "e027-meritorio-p14.png",
+    "page": 14
+   }
+  ]
+ },
+ "e027-honor": {
+  "pdf": "Anexo_13-Acuerdo-027-1993-EST-CSU.pdf",
+  "pages": [
+   14
+  ],
+  "total": 26,
+  "crops": [
+   {
+    "file": "e027-honor-p14.png",
+    "page": 14
+   }
+  ]
+ },
+ "act16-enc": {
+  "pdf": "Acta_018_de_2016.pdf",
+  "pages": [
+   1
+  ],
+  "total": 7,
+  "crops": [
+   {
+    "file": "act16-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act16-formato": {
+  "pdf": "Acta_018_de_2016.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "total": 7,
+  "crops": [
+   {
+    "file": "act16-formato-p1.png",
+    "page": 1
+   },
+   {
+    "file": "act16-formato-p2.png",
+    "page": 2
+   }
+  ]
+ },
+ "act02-enc": {
+  "pdf": "Acta-02.pdf",
+  "pages": [
+   1
+  ],
+  "total": 9,
+  "crops": [
+   {
+    "file": "act02-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act02-sobres": {
+  "pdf": "Acta-02.pdf",
+  "pages": [
+   2
+  ],
+  "total": 9,
+  "crops": [
+   {
+    "file": "act02-sobres-p2.png",
+    "page": 2
+   }
+  ]
+ },
+ "act08-enc": {
+  "pdf": "Acta-08-2018.pdf",
+  "pages": [
+   1
+  ],
+  "total": 4,
+  "crops": [
+   {
+    "file": "act08-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act08-protocolos": {
+  "pdf": "Acta-08-2018.pdf",
+  "pages": [
+   3
+  ],
+  "total": 4,
+  "crops": [
+   {
+    "file": "act08-protocolos-p3.png",
+    "page": 3
+   }
+  ]
+ },
+ "act13-enc": {
+  "pdf": "Acta-13-2018.pdf",
+  "pages": [
+   1
+  ],
+  "total": 6,
+  "crops": [
+   {
+    "file": "act13-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act13-metodologia": {
+  "pdf": "Acta-13-2018.pdf",
+  "pages": [
+   6
+  ],
+  "total": 6,
+  "crops": [
+   {
+    "file": "act13-metodologia-p6.png",
+    "page": 6
+   }
+  ]
+ },
+ "act14-enc": {
+  "pdf": "Acta-14-2018.pdf",
+  "pages": [
+   1
+  ],
+  "total": 7,
+  "crops": [
+   {
+    "file": "act14-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act14-formato": {
+  "pdf": "Acta-14-2018.pdf",
+  "pages": [
+   6
+  ],
+  "total": 7,
+  "crops": [
+   {
+    "file": "act14-formato-p6.png",
+    "page": 6
+   }
+  ]
+ },
+ "act15-enc": {
+  "pdf": "Acta-15-2018.pdf",
+  "pages": [
+   1
+  ],
+  "total": 6,
+  "crops": [
+   {
+    "file": "act15-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act15-magna": {
+  "pdf": "Acta-15-2018.pdf",
+  "pages": [
+   2
+  ],
+  "total": 6,
+  "crops": [
+   {
+    "file": "act15-magna-p2.png",
+    "page": 2
+   }
+  ]
+ },
+ "act12-22-enc": {
+  "pdf": "Acta_12_22-ago-2022.pdf",
+  "pages": [
+   1
+  ],
+  "total": 9,
+  "crops": [
+   {
+    "file": "act12-22-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act12-22-cumlaude": {
+  "pdf": "Acta_12_22-ago-2022.pdf",
+  "pages": [
+   2
+  ],
+  "total": 9,
+  "crops": [
+   {
+    "file": "act12-22-cumlaude-p2.png",
+    "page": 2
+   }
+  ]
+ },
+ "act12-22-apoyo": {
+  "pdf": "Acta_12_22-ago-2022.pdf",
+  "pages": [
+   7
+  ],
+  "total": 9,
+  "crops": [
+   {
+    "file": "act12-22-apoyo-p7.png",
+    "page": 7
+   }
+  ]
+ },
+ "act15-22-enc": {
+  "pdf": "Acta_15_10-oct-2022.pdf",
+  "pages": [
+   1
+  ],
+  "total": 7,
+  "crops": [
+   {
+    "file": "act15-22-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act15-22-menciones": {
+  "pdf": "Acta_15_10-oct-2022.pdf",
+  "pages": [
+   6,
+   7
+  ],
+  "total": 7,
+  "crops": [
+   {
+    "file": "act15-22-menciones-p6.png",
+    "page": 6
+   },
+   {
+    "file": "act15-22-menciones-p7.png",
+    "page": 7
+   }
+  ]
+ },
+ "act21-22-enc": {
+  "pdf": "Acta_21_15-dic-2022.pdf",
+  "pages": [
+   1
+  ],
+  "total": 6,
+  "crops": [
+   {
+    "file": "act21-22-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act21-22-summa": {
+  "pdf": "Acta_21_15-dic-2022.pdf",
+  "pages": [
+   2
+  ],
+  "total": 6,
+  "crops": [
+   {
+    "file": "act21-22-summa-p2.png",
+    "page": 2
+   }
+  ]
+ },
+ "act001-25-enc": {
+  "pdf": "Acta001Consejo21Ene2025.pdf",
+  "pages": [
+   1
+  ],
+  "total": 4,
+  "crops": [
+   {
+    "file": "act001-25-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act001-25-proc": {
+  "pdf": "Acta001Consejo21Ene2025.pdf",
+  "pages": [
+   3
+  ],
+  "total": 4,
+  "crops": [
+   {
+    "file": "act001-25-proc-p3.png",
+    "page": 3
+   }
+  ]
+ },
+ "act020-25-enc": {
+  "pdf": "Acta020Consejo18Nov2025.pdf",
+  "pages": [
+   1
+  ],
+  "total": 5,
+  "crops": [
+   {
+    "file": "act020-25-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act020-25-formatos": {
+  "pdf": "Acta020Consejo18Nov2025.pdf",
+  "pages": [
+   2
+  ],
+  "total": 5,
+  "crops": [
+   {
+    "file": "act020-25-formatos-p2.png",
+    "page": 2
+   }
+  ]
+ },
+ "act010-25-enc": {
+  "pdf": "Acta010Consejo04Jun2025.pdf",
+  "pages": [
+   1
+  ],
+  "total": 5,
+  "crops": [
+   {
+    "file": "act010-25-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act010-25-propuesta": {
+  "pdf": "Acta010Consejo04Jun2025.pdf",
+  "pages": [
+   5
+  ],
+  "total": 5,
+  "crops": [
+   {
+    "file": "act010-25-propuesta-p5.png",
+    "page": 5
+   }
+  ]
+ },
+ "act017-25-enc": {
+  "pdf": "Acta017Consejo08Oct2025.pdf",
+  "pages": [
+   1
+  ],
+  "total": 4,
+  "crops": [
+   {
+    "file": "act017-25-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act017-25-claustro": {
+  "pdf": "Acta017Consejo08Oct2025.pdf",
+  "pages": [
+   3
+  ],
+  "total": 4,
+  "crops": [
+   {
+    "file": "act017-25-claustro-p3.png",
+    "page": 3
+   }
+  ]
+ },
+ "act017-25-aprueba": {
+  "pdf": "Acta017Consejo08Oct2025.pdf",
+  "pages": [
+   4
+  ],
+  "total": 4,
+  "crops": [
+   {
+    "file": "act017-25-aprueba-p4.png",
+    "page": 4
+   }
+  ]
+ },
+ "act006-26-enc": {
+  "pdf": "Acta006_CONSEJOCURRICULAR_08abril2026.pdf",
+  "pages": [
+   1
+  ],
+  "total": 5,
+  "crops": [
+   {
+    "file": "act006-26-enc-p1.png",
+    "page": 1
+   }
+  ]
+ },
+ "act006-26-rechazo": {
+  "pdf": "Acta006_CONSEJOCURRICULAR_08abril2026.pdf",
+  "pages": [
+   5
+  ],
+  "total": 5,
+  "crops": [
+   {
+    "file": "act006-26-rechazo-p5.png",
+    "page": 5
+   }
+  ]
+ }
+}

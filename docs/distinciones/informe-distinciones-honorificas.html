@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Distinciones honoríficas del Doctorado</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Lora:ital@0;1&family=Titillium+Web:wght@600;700&display=swap');
+
+:root {
+  --rojo: #8c1919;
+  --dorado: #fdb400;
+  --tinta: #1c1c1e;
+  --gris: #5b5b60;
+  --linea: #d8d4d2;
+  --suave: #f8f3f2;
+}
+
+@page {
+  size: letter;
+  margin: 20mm 18mm 18mm;
+  @top-left { content: "Distinciones honoríficas · Informe normativo"; font: italic 8pt Lora, serif; color: var(--gris); }
+  @top-right { content: "Doctorado en Ingeniería"; font: italic 8pt Lora, serif; color: var(--gris); }
+  @bottom-left { content: "Universidad Distrital Francisco José de Caldas"; font: 8pt Lora, serif; color: var(--gris); }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Lora, serif; color: var(--gris); }
+}
+@page :first {
+  margin-top: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+html { font: 10pt/1.45 Hind, sans-serif; color: var(--tinta); background: #fff; }
+body { margin: 0; }
+
+.banda { margin: 0 -18mm; padding: 9mm 18mm 8mm; background: var(--rojo); border-bottom: 2.2mm solid var(--dorado); }
+.banda img { height: 17mm; display: block; }
+
+.portada { padding: 7mm 0 0; border-bottom: 0.4pt solid var(--linea); margin-bottom: 5mm; }
+.kicker { font: 600 8.5pt "Titillium Web", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rojo); margin: 0 0 2mm; }
+h1 { font: 700 21pt/1.12 "Titillium Web", sans-serif; margin: 0 0 5mm; }
+.meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 0 0 4mm; font-size: 9pt; }
+.meta div { border-left: 1.4pt solid var(--rojo); padding-left: 3mm; }
+.meta b { display: block; font: 600 7.5pt "Titillium Web", sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gris); }
+
+h2 { font: 700 13pt "Titillium Web", sans-serif; color: var(--rojo); margin: 6mm 0 2.5mm; padding-bottom: 1.2mm; border-bottom: 0.8pt solid var(--rojo); break-after: avoid; }
+h2.nueva { break-before: page; margin-top: 0; }
+h3 { font: 600 10.5pt "Titillium Web", sans-serif; margin: 4mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 5mm; }
+li { margin-bottom: 1.2mm; }
+a { color: var(--rojo); text-decoration: none; }
+.r { font: 600 8pt "Titillium Web", sans-serif; color: var(--rojo); white-space: nowrap; }
+
+.conclusion { background: var(--suave); border-left: 2.4pt solid var(--rojo); padding: 4mm 5mm 2mm; margin: 0 0 4mm; }
+.conclusion ol { padding-left: 5mm; }
+.conclusion li { margin-bottom: 2mm; }
+
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 0 0 4mm; break-inside: avoid; }
+th { font: 600 8pt "Titillium Web", sans-serif; text-transform: uppercase; letter-spacing: 0.04em; text-align: left; color: var(--gris); border-bottom: 1pt solid var(--rojo); padding: 1.5mm 2mm; }
+td { border-bottom: 0.4pt solid var(--linea); padding: 1.5mm 2mm; vertical-align: top; }
+td.n { text-align: center; }
+
+/* Referencias con recorte */
+.ref { margin: 0 0 5mm; }
+.ref img, .ref .fuente { break-inside: avoid; }
+.ref .fuente { break-after: avoid; }
+.ref h3 { margin: 0 0 1mm; }
+.ref h3 .id { display: inline-block; min-width: 9mm; color: var(--rojo); }
+.fuente { font-size: 8pt; color: var(--gris); margin: 0 0 1.5mm; }
+.fuente code { font: 7.8pt "Hind", sans-serif; color: var(--tinta); }
+.ref img { display: block; image-resolution: 160dpi; max-width: 100%; border: 0.5pt solid var(--linea); margin: 0 0 1.5mm; }
+.ref .nota { font-size: 8.8pt; margin: 0; }
+.ref .nota ul { margin: 0; }
+.leyenda { font-size: 8pt; color: var(--gris); }
+.leyenda i { background: rgba(255, 220, 0, .45); color: var(--tinta); font-style: normal; padding: 0 1mm; }
+
+.hoja { break-inside: avoid; margin: 0 0 4mm; text-align: center; }
+.hoja img { width: 150mm; border: 0.5pt solid var(--linea); }
+.hoja p { font-size: 8pt; color: var(--gris); margin: 1mm 0 0; }
+</style>
+</head>
+<body>
+
+<div class="banda"><img src="../../public/images/logo-ud-horizontal.png" alt="Universidad Distrital Francisco José de Caldas"></div>
+
+<div class="portada">
+  <p class="kicker">Doctorado en Ingeniería · Informe normativo</p>
+  <h1>Distinciones honoríficas: norma vigente, formato y aplicación (2018–2026)</h1>
+  <div class="meta">
+    <div><b>Fecha</b>17 de noviembre de 2026</div>
+    <div><b>Fuentes</b>Repositorio documental del sitio: 466 archivos, actas del Consejo Curricular 2016–2026</div>
+    <div><b>Alcance</b>Acuerdo 04 de 2018, Acuerdo 001 de 2022, actas 2018–2026 y el formato de distinción vigente</div>
+  </div>
+</div>
+
+<h2>1. Conclusión</h2>
+<div class="conclusion">
+<ol>
+  <li><b>La norma vigente es el artículo 52 del Acuerdo 04 de 2018 del CSU.</b> El Acuerdo 001 de 2022 no lo modificó.
+    <ul>
+      <li>Hay tres distinciones: <b>Cum Laude, Magna Cum Laude y Summa Cum Laude</b>, y solo se otorgan a una tesis aprobada.</li>
+      <li>Las otorga el <b>tribunal de defensa</b>, por <b>votación secreta y unánime</b>.</li>
+      <li>El Consejo del Doctorado no otorga la distinción: emite el acta que la reporta (parágrafo 1). <span class="r">R1 · R2 · R5</span></li>
+    </ul>
+  </li>
+  <li><b>El reglamento no fija criterios para cada nivel ni contiene el formato.</b> Remite al formato que asigne el Consejo del Doctorado (art. 50) y deja al Consejo Curricular las normas sobre la sustentación y la aprobación de la tesis (art. 51, parágrafo 2). <span class="r">R3 · R4</span></li>
+  <li><b>El formato y su método los normó el Consejo Curricular en 2018.</b>
+    <ul>
+      <li><b>Acta 13-2018 (26 de julio de 2018):</b> aprobó el método. El tribunal otorga la mención de forma unánime, diligencia un formato que explica cada mención y lo entrega en sobre sellado.</li>
+      <li><b>Acta 14-2018, punto 13 (23 de agosto de 2018):</b> aprobó el formato y el protocolo de defensa, «los cuales se anexan a la presente acta».</li>
+      <li><b>Antecedentes:</b> el formato ya se usaba en 2016, bajo el reglamento de 2013, que solo preveía el carácter de «laureado». La propuesta para 2018 empezó a circular el 10 de mayo de 2018 (Acta 08-2018). <span class="r">R7 · R8 · R10 · R11 · R12</span></li>
+    </ul>
+  </li>
+  <li><b>El formato vigente (versión «_MOD» de 2025, anexo A) concuerda con la norma en lo esencial, pero sus criterios no tienen soporte.</b>
+    <ul>
+      <li><b>Concuerda en:</b> los tres niveles, la decisión unánime y la firma de los jurados internacional, nacional e interno.</li>
+      <li><b>No tiene soporte:</b> los criterios de publicación de sus notas al pie (Cum Laude: una publicación Q2; Magna: una Q1; Summa: dos Q1, o patentes o modelos de utilidad). <b>No aparecen en el reglamento ni en ninguna acta del repositorio.</b></li>
+      <li>Tampoco hay un acta que apruebe la versión de 2025. El anexo del Acta 14-2018, con el formato original, no está publicado.</li>
+    </ul>
+  </li>
+  <li><b>El formato choca con la norma en un punto: el voto secreto.</b>
+    <ul>
+      <li>El art. 52 exige votación secreta, pero el formato es una declaración conjunta firmada por los tres jurados («manifestamos unánimemente»).</li>
+      <li>Entre 2016 y 2019 el secreto se garantizaba con sobres sellados que abría el Consejo. Desde 2022 las actas registran «formatos firmados». <span class="r">R8 · R9 · R14</span></li>
+    </ul>
+  </li>
+  <li><b>La aplicación es constante.</b> El tribunal diligencia el formato en la defensa. Después, el Consejo Curricular lee los formatos, da aval y deja constancia citando el art. 52, parágrafo 1. La primera Magna se otorgó en 2018 y la primera Summa en 2022. Desde 2023 predominan las Magna y las Summa. <span class="r">R13 · R15 · R16 · R17</span></li>
+  <li><b>Otras distinciones:</b>
+    <ul>
+      <li><b>Doctorado Honoris Causa</b> (arts. 17c y 58): lo recomienda el Consejo del Doctorado, lo avala el Consejo de Facultad y lo aprueba el CSU. No se encontró ningún otorgamiento.</li>
+      <li><b>Menciones honoríficas a docentes</b> (Acta 15-2022): fueron una decisión puntual del Consejo, sin norma que las regule.</li>
+      <li><b>Mención meritorio o laureado</b> del Estatuto Estudiantil (Acuerdo 027 de 1993): la otorga el Consejo de Facultad a los trabajos de grado y no es la norma propia del Doctorado. <span class="r">R6 · R18 · R19</span></li>
+    </ul>
+  </li>
+  <li><b>La reforma que cambiaba a «Laureado y Meritorio» no prosperó.</b> El Consejo Curricular aprobó la propuesta de nuevo reglamento el 8 de octubre de 2025, pero el Consejo Académico la rechazó el 7 de abril de 2026 (un solo voto a favor). Sigue vigente el régimen de 2018. <span class="r">R20 · R21 · R22</span></li>
+</ol>
+</div>
+
+
+<h2 class="nueva">2. Referencias normativas</h2>
+<p class="leyenda">Cada recorte es la imagen de la página original. <i>Resaltado</i>: el pasaje que sustenta la conclusión. Los archivos están en la carpeta <code>documentos/</code> del sitio.</p>
+
+<div class="ref">
+  <h3><span class="id">R1</span>Acuerdo 04 de 2018 del CSU: Reglamento del Doctorado (encabezado)</h3>
+  <p class="fuente">Archivo <code>documentos/2023/03/5.Acuerdo_No_04_Febrero_14_de_2018.pdf</code> · página 1 de 26 · expedido el 14 de febrero de 2018</p>
+  <img src="img/a04-portada-p1.png" alt="Encabezado del Acuerdo 04 de 2018">
+</div>
+
+<div class="ref">
+  <h3><span class="id">R2</span>Acuerdo 04 de 2018, artículo 52: evaluación de la tesis y distinciones</h3>
+  <p class="fuente">Archivo <code>documentos/2023/03/5.Acuerdo_No_04_Febrero_14_de_2018.pdf</code> · página 24 de 26</p>
+  <img src="img/a04-art52-p24.png" alt="Artículo 52 del Acuerdo 04 de 2018">
+  <p class="nota">Define los tres niveles, la votación secreta y unánime de los jurados, y el acta del Consejo (parágrafo 1).</p>
+</div>
+
+<div class="ref">
+  <h3><span class="id">R3</span>Acuerdo 04 de 2018, artículo 50: tribunal de tesis y formato asignado por el Consejo</h3>
+  <p class="fuente">Archivo <code>documentos/2023/03/5.Acuerdo_No_04_Febrero_14_de_2018.pdf</code> · página 23 de 26</p>
+  <img src="img/a04-art50-p23.png" alt="Artículo 50 del Acuerdo 04 de 2018">
+  <p class="nota">Tres jurados doctores: dos externos, y al menos uno de un centro o universidad extranjera. Explica la estructura internacional, nacional e interno de las firmas del formato.</p>
+</div>
+
+<div class="ref">
+  <h3><span class="id">R4</span>Acuerdo 04 de 2018, artículo 51 (literales g y h, parágrafos 1 y 2): protocolo de defensa</h3>
+  <p class="fuente">Archivo <code>documentos/2023/03/5.Acuerdo_No_04_Febrero_14_de_2018.pdf</code> · páginas 23 y 24 de 26</p>
+  <img src="img/a04-art51-p23.png" alt="Artículo 51 del Acuerdo 04 de 2018, página 23">
+  <img src="img/a04-art51-p24.png" alt="Artículo 51 del Acuerdo 04 de 2018, página 24">
+  <p class="nota">El parágrafo 2 delega en el Consejo Curricular las normas de la sustentación y la aprobación de la tesis. En esa delegación se apoyan el formato y el protocolo.</p>
+</div>
+
+<div class="ref">
+  <h3><span class="id">R5</span>Acuerdo 001 de 2022 del CSU: modificación del Acuerdo 04 de 2018</h3>
+  <p class="fuente">Archivo <code>documentos/2023/03/1.acu_2022-001.pdf</code> · páginas 1, 2 y 3 de 4 · expedido el 23 de junio de 2022</p>
+  <img src="img/a01-portada-p1.png" alt="Encabezado del Acuerdo 001 de 2022">
+  <img src="img/a01-art1-p2.png" alt="Artículo 1 del Acuerdo 001 de 2022">
+  <img src="img/a01-art7-p3.png" alt="Artículo 7 del Acuerdo 001 de 2022">
+  <div class="nota">
+    <ul>
+      <li>Solo modifica los arts. 10, 15, 24, 36, 51c y 54 (que pasa a ser el 53). <b>El art. 52 queda intacto.</b></li>
+      <li>Corrige la numeración, y por eso las actas posteriores citan el «art. 52, parágrafo 1» para las distinciones y el «art. 53» para el grado.</li>
+      <li>Para el grado exige un artículo en Publindex o en WoS/Scopus en los tres cuartiles superiores (Q1–Q3).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ref">
+  <h3><span class="id">R6</span>Acuerdo 04 de 2018, artículos 17 y 58: Doctorado Honoris Causa</h3>
+  <p class="fuente">Archivo <code>documentos/2023/03/5.Acuerdo_No_04_Febrero_14_de_2018.pdf</code> · páginas 10 y 25 de 26</p>
+  <img src="img/a04-art17-p10.png" alt="Artículo 17 del Acuerdo 04 de 2018">
+  <img src="img/a04-art58-p25.png" alt="Artículo 58 del Acuerdo 04 de 2018">
+</div>
+
+<div class="ref">
+  <h3><span class="id">R7</span>Antecedente: Acuerdo 03 de 2013, artículo 49, carácter de «laureado»</h3>
+  <p class="fuente">Archivo <code>documentos/2023/12/Anexo_7-Reglamento_aprobado_doctoradoeningenieria1-1.pdf</code> · páginas 1 y 18 de 20 · expedido el 8 de agosto de 2013 y derogado por el Acuerdo 04 de 2018</p>
+  <img src="img/a03-portada-p1.png" alt="Encabezado del Acuerdo 03 de 2013">
+  <img src="img/a03-art49-p18.png" alt="Artículo 49 del Acuerdo 03 de 2013">
+  <p class="nota">Antes de 2018 había un solo nivel, «laureado», que se otorgaba a petición unánime de los jurados. El Acuerdo 04 de 2018 lo reemplazó por tres niveles y añadió el voto secreto.</p>
+</div>
+
+<h2 class="nueva">3. Referencias: cómo se normó el formato</h2>
+
+<div class="ref">
+  <h3><span class="id">R8</span>Acta 18-2016: el formato ya existía con el reglamento de 2013</h3>
+  <p class="fuente">Archivo <code>documentos/2023/07/Acta_018_de_2016.pdf</code> · páginas 1 y 2 de 7 · sesión del 2 de noviembre de 2016</p>
+  <img src="img/act16-enc-p1.png" alt="Encabezado del Acta 18-2016">
+  <img src="img/act16-formato-p1.png" alt="Acta 18-2016, página 1">
+  <img src="img/act16-formato-p2.png" alt="Acta 18-2016, página 2">
+  <p class="nota">Cita el protocolo de entonces: «El concepto de cada uno de los jurados es secreto, entregándose en sobre sellado».</p>
+</div>
+
+<div class="ref">
+  <h3><span class="id">R9</span>Acta 02-2018: primer caso tras el nuevo reglamento (sobres sellados)</h3>
+  <p class="fuente">Archivo <code>documentos/2023/07/Acta-02.pdf</code> · páginas 1 y 2 de 9 · sesión del 8 de febrero de 2018</p>
+  <img src="img/act02-enc-p1.png" alt="Encabezado del Acta 02-2018">
+  <img src="img/act02-sobres-p2.png" alt="Apertura de sobres, Acta 02-2018">
+</div>
+
+<div class="ref">
+  <h3><span class="id">R10</span>Acta 08-2018: se reparte la propuesta de metodología para las menciones</h3>
+  <p class="fuente">Archivo <code>documentos/2023/07/Acta-08-2018.pdf</code> · páginas 1 y 3 de 4 · sesión del 10 de mayo de 2018</p>
+  <img src="img/act08-enc-p1.png" alt="Encabezado del Acta 08-2018">
+  <img src="img/act08-protocolos-p3.png" alt="Protocolos Cum Laude, Acta 08-2018">
+  <p class="nota">El tema siguió pendiente en las Actas 10, 11 y 12 de 2018 (14 de junio, 21 de junio y 12 de julio).</p>
+</div>
+
+<div class="ref">
+  <h3><span class="id">R11</span>Acta 13-2018: se aprueba la metodología de otorgamiento</h3>
+  <p class="fuente">Archivo <code>documentos/2023/07/Acta-13-2018.pdf</code> · páginas 1 y 6 de 6 · sesión del 26 de julio de 2018</p>
+  <img src="img/act13-enc-p1.png" alt="Encabezado del Acta 13-2018">
+  <img src="img/act13-metodologia-p6.png" alt="Metodología aprobada, Acta 13-2018">
+</div>
+
+<div class="ref">
+  <h3><span class="id">R12</span>Acta 14-2018: se aprueban el formato y el protocolo de defensa</h3>
+  <p class="fuente">Archivo <code>documentos/2023/07/Acta-14-2018.pdf</code> · páginas 1 y 6 de 7 · sesión del 23 de agosto de 2018</p>
+  <img src="img/act14-enc-p1.png" alt="Encabezado del Acta 14-2018">
+  <img src="img/act14-formato-p6.png" alt="Punto 13 del Acta 14-2018">
+  <p class="nota"><b>El acto que normó el formato.</b> El PDF publicado tiene 7 páginas y no incluye el anexo citado.</p>
+</div>
+
+<h2 class="nueva">4. Referencias: aplicación del formato</h2>
+
+<div class="ref">
+  <h3><span class="id">R13</span>Acta 15-2018: primera distinción Magna Cum Laude</h3>
+  <p class="fuente">Archivo <code>documentos/2023/07/Acta-15-2018.pdf</code> · páginas 1 y 2 de 6 · sesión del 30 de agosto de 2018</p>
+  <img src="img/act15-enc-p1.png" alt="Encabezado del Acta 15-2018">
+  <img src="img/act15-magna-p2.png" alt="Magna Cum Laude, Acta 15-2018">
+</div>
+
+<div class="ref">
+  <h3><span class="id">R14</span>Acta 12-2022: lectura de los formatos firmados y formato de apoyo con la producción académica</h3>
+  <p class="fuente">Archivo <code>documentos/2023/07/Acta_12_22-ago-2022.pdf</code> · páginas 1, 2 y 7 de 9 · sesión del 22 de agosto de 2022</p>
+  <img src="img/act12-22-enc-p1.png" alt="Encabezado del Acta 12-2022">
+  <img src="img/act12-22-cumlaude-p2.png" alt="Lectura del formato, Acta 12-2022">
+  <img src="img/act12-22-apoyo-p7.png" alt="Formato de apoyo, Acta 12-2022">
+  <p class="nota">Se aprueba un «formato de apoyo a la defensa de tesis – reporte de producción académica» para que el tribunal decida la mención con la producción del estudiante a la vista.</p>
+</div>
+
+<div class="ref">
+  <h3><span class="id">R15</span>Acta 21-2022: primera distinción Summa Cum Laude</h3>
+  <p class="fuente">Archivo <code>documentos/2023/09/Acta_21_15-dic-2022.pdf</code> · páginas 1 y 2 de 6 · sesión del 15 de diciembre de 2022</p>
+  <img src="img/act21-22-enc-p1.png" alt="Encabezado del Acta 21-2022">
+  <img src="img/act21-22-summa-p2.png" alt="Summa Cum Laude, Acta 21-2022">
+</div>
+
+<div class="ref">
+  <h3><span class="id">R16</span>Acta 001-2025: procedimiento actual con cita del art. 52, parágrafo 1</h3>
+  <p class="fuente">Archivo <code>documentos/2025/04/Acta001Consejo21Ene2025.pdf</code> · páginas 1 y 3 de 4 · sesión del 21 de enero de 2025</p>
+  <img src="img/act001-25-enc-p1.png" alt="Encabezado del Acta 001-2025">
+  <img src="img/act001-25-proc-p3.png" alt="Procedimiento, Acta 001-2025">
+</div>
+
+<div class="ref">
+  <h3><span class="id">R17</span>Acta 020-2025: lectura de los formatos de distinción</h3>
+  <p class="fuente">Archivo <code>documentos/2025/12/Acta020Consejo18Nov2025.pdf</code> · páginas 1 y 2 de 5 · sesión del 18 de noviembre de 2025</p>
+  <img src="img/act020-25-enc-p1.png" alt="Encabezado del Acta 020-2025">
+  <img src="img/act020-25-formatos-p2.png" alt="Formatos de distinción, Acta 020-2025">
+</div>
+
+<h3>Distinciones registradas en las actas, 2018–2026</h3>
+<table>
+  <thead><tr><th>Año</th><th>Cum Laude</th><th>Magna</th><th>Summa</th><th>Sin distinción</th><th>Actas</th></tr></thead>
+  <tbody>
+    <tr><td>2018</td><td class="n">5</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>02, 06, 07, 15, 18, 19 y 21 de 2018</td></tr>
+    <tr><td>2019</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td>02, 03 y 11 de 2019</td></tr>
+    <tr><td>2020</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>20 y 23 de 2020</td></tr>
+    <tr><td>2021</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">3</td><td>06, 17, 18 y 20 de 2021</td></tr>
+    <tr><td>2022</td><td class="n">3</td><td class="n">0</td><td class="n">1</td><td class="n">1</td><td>01, 09, 12, 17 y 21 de 2022</td></tr>
+    <tr><td>2023</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">—</td><td>012 y 022 de 2023</td></tr>
+    <tr><td>2024</td><td class="n">4</td><td class="n">1</td><td class="n">3</td><td class="n">4</td><td>10, 015, 018, 021, 022 y 023 de 2024</td></tr>
+    <tr><td>2025</td><td class="n">1</td><td class="n">5</td><td class="n">1</td><td class="n">1</td><td>001, 020 y 021 de 2025</td></tr>
+    <tr><td>2026 (hasta junio)</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">—</td><td>007 de 2026</td></tr>
+  </tbody>
+</table>
+<p class="leyenda">Conteo sobre las actas publicadas en el repositorio. Faltan sesiones y algunas actas escaneadas se leyeron con OCR, por lo que puede haber omisiones.</p>
+
+<h2>5. Referencias: otras distinciones y reforma</h2>
+
+<div class="ref">
+  <h3><span class="id">R18</span>Acta 15-2022: menciones honoríficas a docentes y colaboradores (10 años del programa)</h3>
+  <p class="fuente">Archivo <code>documentos/2023/07/Acta_15_10-oct-2022.pdf</code> · páginas 1, 6 y 7 de 7 · sesión del 10 de octubre de 2022</p>
+  <img src="img/act15-22-enc-p1.png" alt="Encabezado del Acta 15-2022">
+  <img src="img/act15-22-menciones-p6.png" alt="Menciones honoríficas, página 6">
+  <img src="img/act15-22-menciones-p7.png" alt="Menciones honoríficas, página 7">
+  <p class="nota">Fueron una decisión del Consejo para la jornada conmemorativa. Ninguna norma regula este tipo de mención.</p>
+</div>
+
+<div class="ref">
+  <h3><span class="id">R19</span>Referente institucional: Acuerdo 027 de 1993 (Estatuto Estudiantil), mención meritorio o laureado</h3>
+  <p class="fuente">Archivo <code>documentos/2023/12/Anexo_13-Acuerdo-027-1993-EST-CSU.pdf</code> · página 14 de 26</p>
+  <img src="img/e027-honor-p14.png" alt="Requisitos del Grado de Honor, Acuerdo 027 de 1993">
+  <img src="img/e027-meritorio-p14.png" alt="Artículo 61 del Acuerdo 027 de 1993">
+  <p class="nota">Aplica a los trabajos de grado y la otorga el Consejo de Facultad. El Doctorado se rige por su propio reglamento (R2). Este es el modelo que buscaba adoptar la reforma de 2025.</p>
+</div>
+
+<div class="ref">
+  <h3><span class="id">R20</span>Acta 010-2025: la propuesta de nuevo reglamento cambia a «Laureado y Meritorio»</h3>
+  <p class="fuente">Archivo <code>documentos/2025/07/Acta010Consejo04Jun2025.pdf</code> · páginas 1 y 5 de 5 · sesión del 4 de junio de 2025</p>
+  <img src="img/act010-25-enc-p1.png" alt="Encabezado del Acta 010-2025">
+  <img src="img/act010-25-propuesta-p5.png" alt="Propuesta de nuevo reglamento, Acta 010-2025">
+</div>
+
+<div class="ref">
+  <h3><span class="id">R21</span>Acta 017-2025: consulta a docentes y aprobación de la propuesta en el Consejo Curricular</h3>
+  <p class="fuente">Archivo <code>documentos/2025/10/Acta017Consejo08Oct2025.pdf</code> · páginas 1, 3 y 4 de 4 · sesión del 8 de octubre de 2025</p>
+  <img src="img/act017-25-enc-p1.png" alt="Encabezado del Acta 017-2025">
+  <img src="img/act017-25-claustro-p3.png" alt="Consulta del Claustro, Acta 017-2025">
+  <img src="img/act017-25-aprueba-p4.png" alt="Aprobación de la propuesta, Acta 017-2025">
+</div>
+
+<div class="ref">
+  <h3><span class="id">R22</span>Acta 006-2026: el Consejo Académico no aprueba el nuevo reglamento</h3>
+  <p class="fuente">Archivo <code>documentos/2026/04/Acta006_CONSEJOCURRICULAR_08abril2026.pdf</code> · páginas 1 y 5 de 5 · sesión del 8 de abril de 2026 (informa la sesión del Consejo Académico del 7 de abril de 2026)</p>
+  <img src="img/act006-26-enc-p1.png" alt="Encabezado del Acta 006-2026">
+  <img src="img/act006-26-rechazo-p5.png" alt="Rechazo del nuevo reglamento, Acta 006-2026">
+</div>
+
+<h2 class="nueva">Anexo A. Formato vigente para otorgar la distinción honorífica</h2>
+<p class="fuente">Archivo <code>2. Formato para otorgar distinción honorífica_MOD.docx</code>, suministrado por el usuario · 2 páginas.</p>
+<ul>
+  <li><b>Metadatos del documento:</b> creado el 14 de mayo de 2025 y modificado por última vez el 17 de septiembre de 2025.</li>
+  <li><b>Encabezado:</b> «Protocolo para presentación y sustentación pública de tesis doctoral». Es decir, el formato forma parte del protocolo de defensa, como lo aprobó el Acta 14-2018.</li>
+</ul>
+
+<div class="hoja"><img src="img/formato-1.png" alt="Formato de distinción honorífica, página 1"><p>Página 1 de 2: datos del estudiante y del tribunal, decisión y razones.</p></div>
+<div class="hoja"><img src="img/formato-2.png" alt="Formato de distinción honorífica, página 2"><p>Página 2 de 2: fecha, firmas y criterios de cada distinción.</p></div>
+
+<h3>Condiciones del formato frente a la norma</h3>
+<table>
+  <thead><tr><th>Elemento del formato</th><th>Contenido</th><th>Soporte normativo</th></tr></thead>
+  <tbody>
+    <tr><td>Opciones</td><td>No otorgar, Cum Laude, Magna Cum Laude o Summa Cum Laude</td><td>Art. 52, Acuerdo 04 de 2018 (R2)</td></tr>
+    <tr><td>Decisión</td><td>«Manifestamos unánimemente…»</td><td>Art. 52, que exige unanimidad (R2)</td></tr>
+    <tr><td>Firmantes</td><td>Jurados internacional, nacional e interno</td><td>Art. 50, composición del tribunal (R3)</td></tr>
+    <tr><td>Formato en sí</td><td>Formato del Consejo, como parte del protocolo de defensa</td><td>Art. 50 y art. 51, parágrafo 2 (R3, R4). Aprobado en el Acta 14-2018 (R12)</td></tr>
+    <tr><td>Cum Laude</td><td>Alto impacto académico y social, alta calidad, excelente disertación. Mínimo <b>una publicación Q2</b></td><td><b>Sin soporte</b> en el reglamento ni en las actas</td></tr>
+    <tr><td>Magna Cum Laude</td><td>Lo anterior «debidamente evidenciado». Mínimo <b>una publicación Q1</b></td><td><b>Sin soporte</b> en el reglamento ni en las actas</td></tr>
+    <tr><td>Summa Cum Laude</td><td>Lo anterior. Mínimo <b>dos publicaciones Q1</b>, <b>o</b> patentes, modelos de utilidad u otro reconocimiento destacado</td><td><b>Sin soporte</b> en el reglamento ni en las actas</td></tr>
+    <tr><td>Razones</td><td>«…publicación en revistas y/o eventos científicos internacionales con cuartil Q…»</td><td>Coherente con los criterios anteriores, sin soporte propio</td></tr>
+    <tr><td>Voto</td><td>Una declaración conjunta firmada por los tres</td><td><b>Choca</b> con la «votación secreta» del art. 52 (R2)</td></tr>
+  </tbody>
+</table>
+
+<h3>Documentos que faltan para cerrar el soporte</h3>
+<ol>
+  <li>El anexo del Acta 14-2018, con el formato y el protocolo aprobados el 23 de agosto de 2018.</li>
+  <li>El acta que haya aprobado los criterios por cuartil (Q2, Q1 y 2×Q1) y la versión de 2025 del formato, si existe.</li>
+  <li>Las ilustraciones de la consulta a docentes del Claustro del 5 de agosto de 2025, que muestran su opinión sobre las distinciones (Acta 017-2025).</li>
+</ol>
+
+</body>
+</html>

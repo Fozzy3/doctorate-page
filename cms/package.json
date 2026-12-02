@@ -1,0 +1,13 @@
+{
+  "name": "doctorado-cms",
+  "private": true,
+  "type": "module",
+  "description": "CMS del sitio como Pages Function en /admin: Cloudflare Access + TOTP, estado en D1, publica por la API de GitHub.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/servidor.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

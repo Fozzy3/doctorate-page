@@ -7,6 +7,10 @@
  *   - CATALOGO: qué playlists existen
  *   - PARRILLA: qué se emite cada día, en orden de HORAS
  *
+ * Después de tocarlas hay que regenerar la emisión, que es la que guarda el id
+ * y la duración real de cada video:
+ *   node --experimental-strip-types scripts/generar-emisiones.ts
+ *
  * Todos los IDs se verificaron contra YouTube en agosto de 2026. Para añadir
  * uno: abre la playlist y copia el valor del parámetro `list=`. La playlist
  * con TODAS las subidas de un canal es su ID de canal cambiando `UC` por `UU`
@@ -19,13 +23,32 @@ export interface Programa {
   fuente: string;
   /** Se muestra bajo el reproductor cuando el programa está al aire */
   sinopsis: string;
+  /**
+   * Duración mínima, en segundos, para que un video entre a la emisión. Las
+   * playlists de "subidas del canal" vienen mezcladas con shorts verticales de
+   * 40 segundos, que no son material de canal. Por defecto se descarta todo lo
+   * que dure menos de 5 minutos; algunos programas publican en formato corto
+   * legítimo (Web of Stories parte cada entrevista en anécdotas) y necesitan un
+   * umbral propio.
+   */
+  minimo?: number;
 }
 
 export interface Franja extends Programa {
+  /** La clave en CATALOGO: nombra el archivo de emisión que le corresponde */
+  clave: string;
   /** 0 domingo … 6 sábado */
   dia: number;
   /** Hora de inicio, 0-23, en América/Bogotá */
   hora: number;
+}
+
+/** Un video concreto de la emisión, con su duración real bajada de YouTube. */
+export interface Video {
+  id: string;
+  /** Duración en segundos */
+  seg: number;
+  titulo: string;
 }
 
 export const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -43,15 +66,18 @@ const MARCH = 'Fundación Juan March';
 const BBVA = 'Aprendemos Juntos (BBVA)';
 const VOLTIO = 'Date un Voltio';
 const LEX = 'Lex Fridman';
+const NS = 'New Scientist';
+const STANFORD = 'Stanford — Leonard Susskind';
+const SYKES = 'Christopher Sykes (BBC, 1983)';
 
 export const CATALOGO: Record<string, Programa> = {
   // ── Entrevistas a grandes figuras ────────────────────────────────────────
   entrevistas: {
-    titulo: 'Los grandes nombres de la ciencia',
+    titulo: 'Las fronteras de la ciencia',
     idioma: 'en',
     playlist: 'PLuz7RUvtFdHLTEv5kJH-H3ch0ozr26-72',
-    fuente: WOS,
-    sinopsis: 'Entrevistas de vida a científicos legendarios, contadas por ellos mismos.',
+    fuente: NS,
+    sinopsis: 'Reportajes largos sobre lo que hoy no se sabe: agujeros negros, gravedad, materia.',
   },
   vidas: {
     titulo: 'Vidas de la ciencia',
@@ -59,6 +85,9 @@ export const CATALOGO: Record<string, Programa> = {
     playlist: 'UUrN1lcGgsCB9axGjZjpOqiQ',
     fuente: WOS,
     sinopsis: 'Archivo completo de testimonios de científicos, escritores y artistas.',
+    // Web of Stories parte cada entrevista en anécdotas de uno a cinco minutos:
+    // aquí el formato corto es el original, no relleno
+    minimo: 60,
   },
   pioneros: {
     titulo: 'Pioneros de la computación',
@@ -90,19 +119,14 @@ export const CATALOGO: Record<string, Programa> = {
   },
 
   // ── Clásicos ─────────────────────────────────────────────────────────────
-  feynmanMessenger: {
-    titulo: 'Feynman — The Messenger Lectures',
-    idioma: 'en',
-    playlist: 'PL71D034A47B46E643',
-    fuente: 'Cornell / BBC (1964)',
-    sinopsis: 'Las siete conferencias de Richard Feynman sobre el carácter de la ley física.',
-  },
   feynmanBBC: {
     titulo: 'Feynman — Fun to Imagine',
     idioma: 'en',
     playlist: 'PL04B3F5636096478C',
-    fuente: 'BBC (1983)',
+    fuente: SYKES,
     sinopsis: 'Feynman explicando el mundo cotidiano desde la física, sin una sola ecuación.',
+    // La serie va en episodios de seis minutos; con el umbral normal no queda nada
+    minimo: 120,
   },
 
   // ── Conferencias ─────────────────────────────────────────────────────────
@@ -115,19 +139,19 @@ export const CATALOGO: Record<string, Programa> = {
   },
 
   // ── Cursos completos ─────────────────────────────────────────────────────
-  fisica1: {
-    titulo: 'Física I: Mecánica Clásica',
+  mecanica: {
+    titulo: 'Mecánica Clásica — Leonard Susskind',
     idioma: 'en',
-    playlist: 'PLyQSN7X0ro203puVhQsmCj9qhlFQ-As8e',
-    fuente: MIT,
-    sinopsis: 'Curso 8.01x completo.',
+    playlist: 'PL47F408D36D4CF129',
+    fuente: STANFORD,
+    sinopsis: 'El curso de mecánica de "The Theoretical Minimum", en clases de hora y media.',
   },
-  fisica2: {
-    titulo: 'Física II: Electricidad y Magnetismo',
+  relatividad: {
+    titulo: 'Relatividad Especial y Electrodinámica',
     idioma: 'en',
-    playlist: 'PLyQSN7X0ro2314mKyUiOILaOC2hk6Pc3j',
-    fuente: MIT,
-    sinopsis: 'Curso 8.02x completo.',
+    playlist: 'PLD9DDFBDC338226CA',
+    fuente: STANFORD,
+    sinopsis: 'Susskind deriva la electrodinámica desde la relatividad, de cero.',
   },
   algebra: {
     titulo: 'Álgebra Lineal — Gilbert Strang',
@@ -176,7 +200,7 @@ export const CATALOGO: Record<string, Programa> = {
   bbva: {
     titulo: 'Aprendemos Juntos',
     idioma: 'es',
-    playlist: 'PL6pSwfbQSL9HEtElIuuaVbegrUqrMu_S9',
+    playlist: 'UUI6QcXatdaEAaRTRjl3dc0w',
     fuente: BBVA,
     sinopsis: 'Entrevistas y charlas con referentes del pensamiento y la ciencia.',
   },
@@ -198,7 +222,7 @@ export const CATALOGO: Record<string, Programa> = {
  */
 export const PARRILLA: Record<number, string[]> = {
   // Lunes — Física
-  1: ['royal', 'vidas', 'fisica1', 'fisica1', 'entrevistas', 'feynmanMessenger', 'ift', 'bbva'],
+  1: ['royal', 'vidas', 'mecanica', 'mecanica', 'entrevistas', 'relatividad', 'ift', 'bbva'],
   // Martes — Matemáticas
   2: ['march', 'pioneros', 'algebra', 'algebra', 'nobel', 'feynmanBBC', 'bbva', 'voltio'],
   // Miércoles — Computación
@@ -206,11 +230,11 @@ export const PARRILLA: Record<number, string[]> = {
   // Jueves — Ciencias de la vida
   4: ['march', 'vidas', 'biologia', 'biologia', 'nobelCanal', 'royal', 'ift', 'bbva'],
   // Viernes — Ingeniería y tecnología
-  5: ['royal', 'pioneros', 'fisica2', 'algoritmos', 'tecnologia', 'feynmanMessenger', 'bbva', 'voltio'],
+  5: ['royal', 'pioneros', 'relatividad', 'algoritmos', 'tecnologia', 'nobelCanal', 'bbva', 'voltio'],
   // Sábado — Maratón de entrevistas
   6: ['vidas', 'entrevistas', 'nobel', 'pioneros', 'tecnologia', 'feynmanBBC', 'march', 'iftCanal'],
   // Domingo — Clásicos y repaso
-  0: ['royal', 'vidas', 'feynmanMessenger', 'fisica1', 'entrevistas', 'nobelCanal', 'bbva', 'ift'],
+  0: ['royal', 'vidas', 'mecanica', 'algebra', 'entrevistas', 'nobelCanal', 'bbva', 'ift'],
 };
 
 /** La parrilla expandida: una entrada por casilla de la semana. */
@@ -218,7 +242,7 @@ export const PROGRAMACION: Franja[] = Object.entries(PARRILLA).flatMap(([dia, id
   ids.map((id, i) => {
     const programa = CATALOGO[id];
     if (!programa) throw new Error(`La parrilla usa un programa inexistente: "${id}"`);
-    return { ...programa, dia: Number(dia), hora: HORAS[i] };
+    return { ...programa, clave: id, dia: Number(dia), hora: HORAS[i] };
   })
 );
 
@@ -234,6 +258,39 @@ export function franjaVigente(pesoActual: number, franjas: Franja[] = PROGRAMACI
   const empezadas = franjas.filter((f) => peso(f.dia, f.hora) <= pesoActual);
   const candidatas = empezadas.length ? empezadas : franjas;
   return candidatas.reduce((a, b) => (peso(a.dia, a.hora) > peso(b.dia, b.hora) ? a : b));
+}
+
+/** Duración mínima por defecto: descarta shorts y clips promocionales. */
+export const MINIMO_POR_DEFECTO = 5 * 60;
+
+/**
+ * Qué video de un programa está sonando y en qué segundo, tratando su lista
+ * como una emisión que nunca se detuvo: la posición sale del reloj absoluto, no
+ * de cuándo abrió la página el visitante. Dos personas que entran al mismo
+ * tiempo ven el mismo fotograma; la misma persona que vuelve diez minutos
+ * después encuentra la emisión diez minutos más adelante, no reiniciada.
+ *
+ * Como el reloj no se reinicia con la semana, cada emisión del programa cae en
+ * un punto distinto de su catálogo: la rotación sale sola, sin sortearla.
+ *
+ * `segundos` es tiempo Unix. Devuelve null solo si la lista está vacía.
+ */
+export function emisionEnCurso(videos: Video[], segundos: number) {
+  const total = videos.reduce((suma, v) => suma + v.seg, 0);
+  if (!total) return null;
+
+  // El módulo de JS conserva el signo, y una época futura daría negativo
+  let resto = ((segundos % total) + total) % total;
+  for (let i = 0; i < videos.length; i++) {
+    if (resto < videos[i].seg) {
+      const start = Math.floor(resto);
+      return { indice: i, video: videos[i], start, restante: videos[i].seg - start };
+    }
+    resto -= videos[i].seg;
+  }
+
+  // Inalcanzable: resto < total y total es la suma de las duraciones
+  return null;
 }
 
 /** El programa que sigue, para el aviso "A continuación". */

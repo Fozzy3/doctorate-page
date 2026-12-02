@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Servidor de IA para el Doctorado en Ingeniería: dos propuestas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Lora:ital@0;1&family=Titillium+Web:wght@600;700&display=swap');
+
+/* Paleta del manual web UD (imagen_webV2): rojo oscuro, dorado, negro, blanco */
+:root {
+  --rojo: #8c1919;
+  --dorado: #fdb400;
+  --tinta: #1c1c1e;
+  --gris: #5b5b60;
+  --linea: #d8d4d2;
+  --suave: #f8f3f2;
+}
+
+@page {
+  size: letter;
+  margin: 20mm 18mm 18mm;
+  @top-left { content: "Servidor de IA · Dos propuestas"; font: italic 8pt Lora, serif; color: var(--gris); }
+  @top-right { content: "Doctorado en Ingeniería"; font: italic 8pt Lora, serif; color: var(--gris); }
+  @bottom-left { content: "Universidad Distrital Francisco José de Caldas"; font: 8pt Lora, serif; color: var(--gris); }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Lora, serif; color: var(--gris); }
+}
+@page :first {
+  margin-top: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+html { font: 10pt/1.45 Hind, sans-serif; color: var(--tinta); }
+body { margin: 0; }
+.solo-docx { display: none; }
+
+/* Banda institucional */
+.banda {
+  margin: 0 -18mm;
+  padding: 9mm 18mm 8mm;
+  background: var(--rojo);
+  border-bottom: 2.2mm solid var(--dorado);
+}
+.banda img { height: 17mm; display: block; }
+
+.portada { padding: 7mm 0 0; border-bottom: 0.4pt solid var(--linea); margin-bottom: 6mm; }
+.kicker { font: 600 8.5pt "Titillium Web", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rojo); margin: 0 0 2mm; }
+h1 { font: 700 21pt/1.12 "Titillium Web", sans-serif; margin: 0 0 5mm; color: var(--tinta); }
+.meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 0 0 4mm; }
+.meta div { border-left: 1.4pt solid var(--rojo); padding-left: 3mm; }
+.meta b { display: block; font: 600 7.5pt "Titillium Web", sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gris); }
+
+h2 {
+  font: 700 13pt "Titillium Web", sans-serif; color: var(--rojo);
+  margin: 5mm 0 2.5mm; padding-bottom: 1.2mm; border-bottom: 0.8pt solid var(--rojo);
+  break-after: avoid;
+}
+h2 span { margin-right: 0.5mm; }
+sup.ref { font-size: 6.5pt; line-height: 0; margin-left: 0.3mm; }
+sup.ref a { font-weight: 600; }
+h3 { font: 600 10.5pt "Titillium Web", sans-serif; margin: 4mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+ul { margin: 0 0 2.5mm; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+a { color: var(--rojo); text-decoration: none; }
+
+/* Tarjetas de las propuestas */
+.propuestas { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin: 0 0 4mm; }
+.tarjeta { border: 0.6pt solid var(--linea); border-top: 2.4pt solid var(--rojo); padding: 4mm 4.5mm 3mm; break-inside: avoid; }
+.tarjeta .letra { font: 700 8pt "Titillium Web", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); }
+.tarjeta h3 { font-size: 12.5pt; margin: 0.5mm 0 2.5mm; }
+.tarjeta .total { font: 700 17pt "Titillium Web", sans-serif; color: var(--rojo); margin: 0; }
+.tarjeta .nota { font-size: 8.5pt; color: var(--gris); margin: 0 0 2.5mm; }
+.tarjeta ul { font-size: 9pt; margin: 0; }
+
+/* Tablas */
+table { width: 100%; border-collapse: collapse; margin: 0 0 3mm; font-size: 9pt; }
+table.junta { break-inside: avoid; }
+thead th {
+  font: 600 7.5pt "Titillium Web", sans-serif; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--rojo); text-align: left; padding: 1.4mm 2mm; border-bottom: 1pt solid var(--rojo);
+}
+td { padding: 1.4mm 2mm; border-bottom: 0.4pt solid var(--linea); vertical-align: top; }
+tr { break-inside: avoid; }
+td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.sub td { font-weight: 600; background: var(--suave); }
+tr.total td { font-weight: 600; font-size: 10pt; border-top: 1pt solid var(--tinta); border-bottom: 1pt solid var(--tinta); }
+tr.total td.n { color: var(--rojo); }
+tr.grupo { break-after: avoid; }
+tr.grupo td { font: 600 7.5pt "Titillium Web", sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rojo); background: var(--suave); padding-top: 1.8mm; }
+td:first-child { font-weight: 500; }
+.pie { font-size: 8pt; color: var(--gris); margin-top: -1mm; }
+
+.recuadro { background: var(--suave); border-left: 2.4pt solid var(--rojo); padding: 3mm 4mm; margin: 0 0 4mm; font-size: 9pt; break-inside: avoid; }
+.recuadro p:last-child { margin: 0; }
+
+.fuentes { font-size: 7.5pt; line-height: 1.35; color: var(--gris); padding-left: 5mm; columns: 2; column-gap: 8mm; }
+.fuentes li { break-inside: avoid; }
+.fuentes li { margin-bottom: 0.3mm; }
+</style>
+</head>
+<body>
+
+<div class="banda"><img src="../../public/images/logo-ud-horizontal.png" alt="Universidad Distrital Francisco José de Caldas"></div>
+<p class="solo-docx"><img src="../../public/images/escudo-ud.png" alt="Universidad Distrital Francisco José de Caldas" width="300"></p>
+
+<section class="portada">
+  <p class="kicker">Propuesta técnica y económica</p>
+  <h1>Servidor de inteligencia artificial para el Doctorado en Ingeniería</h1>
+  <div class="meta">
+    <div><b>Fecha</b> Bogotá, 8 de octubre de 2026</div>
+    <div><b>Presupuesto</b> $154.000.000 con IVA</div>
+  </div>
+  <div class="recuadro">
+    <p><b>Valores estimados con IVA</b> a octubre de 2026, con base en precios de mercado (referencias en la sección 9). Los componentes marcados con * no se venden al público en Colombia, solo por cotización; su valor se estima a partir de precios internacionales y la TRM<sup class="ref"><a href="#f12">12</a></sup>.</p>
+  </div>
+</section>
+
+<h2><span>1</span> Resumen</h2>
+
+<div class="propuestas">
+  <div class="tarjeta">
+    <div class="letra">Propuesta A</div>
+    <h3>1× RTX PRO 6000 Blackwell</h3>
+    <p class="total">166,2 – 173,6 M</p>
+    <p class="nota">Supera los 154 M en 12,2 – 19,6 M</p>
+    <ul>
+      <li>96 GB de memoria de GPU en una sola tarjeta.</li>
+      <li>Servidor de rack 2U de centro de datos, con 2 fuentes redundantes.</li>
+      <li>Crece hasta 4 GPU en el mismo equipo.</li>
+    </ul>
+  </div>
+  <div class="tarjeta">
+    <div class="letra">Propuesta B</div>
+    <h3>2× GeForce RTX 5090</h3>
+    <p class="total">117,2 – 137,5 M</p>
+    <p class="nota">Saldo frente a 154 M: 16,5 – 36,8 M</p>
+    <ul>
+      <li>64 GB de memoria de GPU, repartidos en 2 tarjetas de 32 GB.</li>
+      <li>Estación de trabajo en chasis de rack 4U, con 1 fuente sin redundancia.</li>
+      <li>No crece en el mismo equipo.</li>
+    </ul>
+  </div>
+</div>
+
+<table>
+  <thead><tr><th></th><th>A · RTX PRO 6000</th><th>B · 2× RTX 5090</th></tr></thead>
+  <tbody>
+    <tr><td>Modelo más grande que cabe</td><td>~120 mil millones de parámetros en una GPU</td><td>~32 mil millones por GPU; 70 mil millones repartido en las dos</td></tr>
+    <tr><td>Trabajos con GPU a la vez</td><td>1 completo, o 4 particiones de 24 GB (MIG)</td><td>2</td></tr>
+    <tr><td>Clase de equipo</td><td>Servidor de centro de datos</td><td>Componentes de consumo y estación de trabajo</td></tr>
+    <tr><td>Consumo a plena carga</td><td>~0,8 kW</td><td>~1,65 kW</td></tr>
+    <tr><td>Licencia del controlador NVIDIA</td><td>Permite uso en centro de datos</td><td>Prohíbe el uso en «centro de datos», sin definirlo (sección 8)</td></tr>
+  </tbody>
+</table>
+
+<h2><span>2</span> Propuesta A · RTX PRO 6000 Blackwell (96 GB)</h2>
+
+<table class="junta">
+  <thead><tr><th>Componente</th><th>Especificación</th><th class="n">M con IVA</th></tr></thead>
+  <tbody>
+    <tr><td>GPU</td><td>NVIDIA RTX PRO 6000 Blackwell Max-Q, 96 GB GDDR7, 300 W</td><td class="n">81,6<sup class="ref"><a href="#f1">1</a></sup></td></tr>
+    <tr><td>Servidor *</td><td>ASUS ESC4000A-E12: rack 2U, 1 procesador, 4 ranuras para GPU, 12 ranuras de RAM. <b>Incluye 2 fuentes de 2.600 W redundantes</b> (1+1, 80 PLUS Titanium)</td><td class="n">19,7<sup class="ref"><a href="#f8">8</a></sup></td></tr>
+    <tr><td>Procesador *</td><td>AMD EPYC 9135, 16 núcleos</td><td class="n">7,1 – 7,7<sup class="ref"><a href="#f9">9</a></sup></td></tr>
+    <tr><td>RAM</td><td>192 GB DDR5 RDIMM ECC (3× 64 GB)</td><td class="n">23,4 – 27,8<sup class="ref"><a href="#f3">3</a></sup></td></tr>
+    <tr><td>SSD *</td><td>NVMe empresariales: 2× 480 GB en espejo (sistema) + 3,84 TB (datos). <b>Total: 4.320 GB</b></td><td class="n">15,7 – 17,5<sup class="ref"><a href="#f11">11</a></sup></td></tr>
+    <tr class="sub"><td colspan="2">Subtotal del equipo</td><td class="n">147,5 – 154,3</td></tr>
+    <tr><td>Energía</td><td>UPS en línea de 3 kVA para rack y PDU (sección 6)</td><td class="n">6,0<sup class="ref"><a href="#f7">7</a></sup></td></tr>
+    <tr><td>Reserva</td><td>Contraentrega y pólizas, 5 %</td><td class="n">7,7 – 8,0</td></tr>
+    <tr><td>Estampillas</td><td>3,6 % del valor antes de IVA</td><td class="n">5,0 – 5,3<sup class="ref"><a href="#f13">13</a></sup></td></tr>
+    <tr class="total"><td colspan="2">Total</td><td class="n">166,2 – 173,6</td></tr>
+  </tbody>
+</table>
+
+<p><b>Crecimiento:</b> en el mismo servidor caben hasta 4 GPU (384 GB) y 3 TB de RAM. Con 4 GPU Max-Q el equipo consume unos 1,8 kW, así que una sola fuente de 2.600 W lo sostiene y se conserva la redundancia.</p>
+
+<h2><span>3</span> Propuesta B · 2× GeForce RTX 5090 (64 GB)</h2>
+
+<table class="junta">
+  <thead><tr><th>Componente</th><th>Especificación</th><th class="n">M con IVA</th></tr></thead>
+  <tbody>
+    <tr><td>GPU</td><td>2× NVIDIA GeForce RTX 5090, 32 GB GDDR7 cada una, 575 W cada una</td><td class="n">37,9 – 48,0<sup class="ref"><a href="#f2">2</a></sup></td></tr>
+    <tr><td>Procesador *</td><td>AMD Ryzen Threadripper 9960X, 24 núcleos, 350 W</td><td class="n">7,0 – 7,9<sup class="ref"><a href="#f10">10</a></sup></td></tr>
+    <tr><td>Placa base</td><td>ASUS Pro WS TRX50-SAGE WiFi, con RAM ECC registrada</td><td class="n">4,8<sup class="ref"><a href="#f4">4</a></sup></td></tr>
+    <tr><td>Chasis</td><td>Rack 4U compatible con EATX, más disipador Arctic Freezer 4U-M</td><td class="n">1,9<sup class="ref"><a href="#f6">6</a></sup></td></tr>
+    <tr><td>Fuente de poder</td><td><b>Seasonic PRIME PX-2200</b>: 2.200 W, 80 PLUS Platinum, 220 V. Sin redundancia</td><td class="n">3,7<sup class="ref"><a href="#f5">5</a></sup></td></tr>
+    <tr><td>RAM</td><td>256 GB DDR5 RDIMM ECC (4× 64 GB)</td><td class="n">31,2 – 37,1<sup class="ref"><a href="#f3">3</a></sup></td></tr>
+    <tr><td>SSD *</td><td>NVMe empresariales: 2× 480 GB en espejo (sistema) + 3,84 TB (datos). <b>Total: 4.320 GB</b></td><td class="n">15,7 – 17,5<sup class="ref"><a href="#f11">11</a></sup></td></tr>
+    <tr class="sub"><td colspan="2">Subtotal del equipo</td><td class="n">102,2 – 120,9</td></tr>
+    <tr><td>Energía</td><td>UPS en línea de 3 kVA para rack y PDU (sección 6)</td><td class="n">6,0<sup class="ref"><a href="#f7">7</a></sup></td></tr>
+    <tr><td>Reserva</td><td>Contraentrega y pólizas, 5 %</td><td class="n">5,4 – 6,4</td></tr>
+    <tr><td>Estampillas</td><td>3,6 % del valor antes de IVA</td><td class="n">3,6 – 4,2<sup class="ref"><a href="#f13">13</a></sup></td></tr>
+    <tr class="total"><td colspan="2">Total</td><td class="n">117,2 – 137,5</td></tr>
+  </tbody>
+</table>
+
+<h2><span>4</span> Comparación técnica</h2>
+
+<table>
+  <thead><tr><th></th><th>A · 1× RTX PRO 6000</th><th>B · 2× RTX 5090</th></tr></thead>
+  <tbody>
+    <tr class="grupo"><td colspan="3">GPU</td></tr>
+    <tr><td>Arquitectura</td><td>Blackwell (GB202)</td><td>Blackwell (GB202)</td></tr>
+    <tr><td>Memoria de GPU</td><td>96 GB GDDR7 con ECC</td><td>64 GB GDDR7 (2× 32 GB)</td></tr>
+    <tr><td>Ancho de banda de memoria</td><td>1.792 GB/s</td><td>1.792 GB/s por tarjeta</td></tr>
+    <tr><td>Núcleos CUDA</td><td>24.064</td><td>43.520 (2× 21.760)</td></tr>
+    <tr><td>Núcleos Tensor (5.ª generación)</td><td>752</td><td>1.360 (2× 680)</td></tr>
+    <tr><td>Rendimiento FP32</td><td>110 TFLOPS</td><td>209,6 TFLOPS (2× 104,8)</td></tr>
+    <tr><td>Rendimiento de IA (FP4 con dispersión)</td><td>3.511 TOPS</td><td>6.704 TOPS (2× 3.352)</td></tr>
+    <tr><td>Potencia de las GPU</td><td>300 W</td><td>1.150 W (2× 575 W)</td></tr>
+    <tr><td>Partición para varios usuarios</td><td>Sí, hasta 4 instancias de 24 GB (MIG). Requiere vBIOS 98.02.6A o posterior<sup class="ref"><a href="#f18">18</a></sup></td><td>No</td></tr>
+    <tr><td>Modelo más grande que puede correr</td><td>~120 mil millones de parámetros (gpt-oss-120b), en una sola GPU</td><td>~70 mil millones (Llama 3.3 70B a 4 bits), repartido en las 2 GPU</td></tr>
+    <tr class="grupo"><td colspan="3">Procesador</td></tr>
+    <tr><td>Modelo</td><td>AMD EPYC 9135</td><td>AMD Ryzen Threadripper 9960X</td></tr>
+    <tr><td>Núcleos / hilos</td><td>16 / 32</td><td>24 / 48</td></tr>
+    <tr><td>Frecuencia base / máxima</td><td>3,65 / 4,3 GHz</td><td>4,2 / 5,4 GHz</td></tr>
+    <tr><td>Caché L3</td><td>64 MB</td><td>128 MB</td></tr>
+    <tr><td>Potencia</td><td>200 W</td><td>350 W</td></tr>
+    <tr class="grupo"><td colspan="3">Memoria RAM</td></tr>
+    <tr><td>Capacidad</td><td>192 GB DDR5 ECC</td><td>256 GB DDR5 ECC</td></tr>
+    <tr><td>Canales ocupados</td><td>3 de 12</td><td>4 de 4</td></tr>
+    <tr><td>Ancho de banda</td><td>115 GB/s (DDR5-4800); hasta 461 GB/s con los 12 canales</td><td>179 GB/s (DDR5-5600)</td></tr>
+    <tr><td>Capacidad máxima</td><td>3 TB</td><td>1 TB</td></tr>
+    <tr class="grupo"><td colspan="3">Equipo</td></tr>
+    <tr><td>Formato</td><td>Servidor de rack 2U</td><td>Estación de trabajo en rack 4U</td></tr>
+    <tr><td>Ranuras para GPU</td><td>4 (1 ocupada)</td><td>2 (ambas ocupadas)</td></tr>
+    <tr><td>Almacenamiento</td><td colspan="2">Igual en ambas: 4.320 GB utilizables en SSD NVMe</td></tr>
+    <tr><td>Costo por GB de memoria de GPU</td><td>0,85 M</td><td>0,59 – 0,75 M</td></tr>
+  </tbody>
+</table>
+
+<h2><span>5</span> Condiciones de compra de la Universidad</h2>
+
+<table>
+  <thead><tr><th>Concepto</th><th>Cómo funciona</th><th>Efecto en el precio</th></tr></thead>
+  <tbody>
+    <tr><td>Estampillas distritales</td><td>La UD descuenta de cada pago el 3,6 % del valor antes de IVA: Universidad Distrital 50 años, 1,1 %; Pro Cultura, 0,5 %; Pro Personas Mayores, 2 %.</td><td>El proveedor las suma al precio: 3,6 – 5,3 M<sup class="ref"><a href="#f13">13</a></sup></td></tr>
+    <tr><td>Pago contraentrega</td><td>No hay anticipo. La UD paga después del acta de recibo a satisfacción, así que el proveedor financia el equipo mientras tanto.</td><td rowspan="2">Reserva del 5 % (supuesto): 5,4 – 8,0 M</td></tr>
+    <tr><td>Pólizas</td><td>Garantías de cumplimiento y de calidad a cargo del proveedor.</td></tr>
+    <tr><td>Retenciones</td><td>Renta, ICA e IVA se retienen en el pago. Son anticipos de impuestos del proveedor, no un costo.</td><td>No suben el precio</td></tr>
+    <tr><td>IVA</td><td>19 %. La UD puede pedir su devolución (art. 92 de la Ley 30 de 1992).</td><td>No amplía el presupuesto, pero baja el costo real</td></tr>
+  </tbody>
+</table>
+
+<h2><span>6</span> Energía eléctrica</h2>
+
+<table>
+  <thead><tr><th></th><th>A · RTX PRO 6000</th><th>B · 2× RTX 5090</th></tr></thead>
+  <tbody>
+    <tr><td>Fuente de poder</td><td>2× 2.600 W redundantes (1+1), incluidas en el servidor</td><td>1× 2.200 W, sin redundancia</td></tr>
+    <tr><td>Tensión</td><td>220 V</td><td>220 V</td></tr>
+    <tr><td>Consumo a plena carga</td><td>~0,8 kW (1 GPU); ~1,8 kW con 4 GPU</td><td>~1,65 kW</td></tr>
+    <tr><td>Energía al año, 24/7 a plena carga</td><td>~7.000 kWh ≈ 6,1 M<sup class="ref"><a href="#f14">14</a></sup></td><td>~14.450 kWh ≈ 12,7 M<sup class="ref"><a href="#f14">14</a></sup></td></tr>
+    <tr><td>Calor que debe sacar el aire acondicionado</td><td>~2.700 BTU/h</td><td>~5.600 BTU/h</td></tr>
+  </tbody>
+</table>
+<p class="pie">Tarifa de Enel para el sector oficial, nivel de tensión 1: 876 $/kWh (junio de 2026)<sup class="ref"><a href="#f14">14</a></sup>. No incluye el consumo del aire acondicionado.</p>
+
+<p><b>Se requiere:</b></p>
+<ul>
+  <li>Circuito dedicado de 220 V con polo a tierra (no incluido en los totales).</li>
+  <li>UPS en línea de 3 kVA a 220 V, para rack.</li>
+  <li>PDU de rack a 220 V con tomas C19.</li>
+  <li>Aire acondicionado con capacidad para el calor de la tabla.</li>
+</ul>
+
+<h2><span>8</span> Licencias y requisitos</h2>
+
+<div class="recuadro">
+  <p><b>Ninguna licencia obligatoria tiene costo</b>, así que los totales de las secciones 2 y 3 no cambian. El único riesgo de licencia está en la propuesta B: el controlador de las GeForce no está licenciado para centros de datos.</p>
+</div>
+
+<h3>8.1 Software</h3>
+<table>
+  <thead><tr><th>Concepto</th><th>Qué se requiere</th><th class="n">Costo</th></tr></thead>
+  <tbody>
+    <tr><td>Controlador NVIDIA, propuesta A</td><td>La licencia permite usar las RTX PRO en centros de datos<sup class="ref"><a href="#f16">16</a></sup>.</td><td class="n">$0</td></tr>
+    <tr><td>Controlador NVIDIA, propuesta B</td><td>La licencia de GeForce (§2.8, versión de febrero de 2025, igual en Linux) dice que el software <i>«is not licensed for datacenter deployment»</i> y no define «centro de datos»<sup class="ref"><a href="#f17">17</a></sup>. En 2018 NVIDIA declaró a la prensa que no pretende prohibir usos de investigación que no operen a escala de centro de datos, pero esa declaración no está en la licencia<sup class="ref"><a href="#f17">17</a></sup>. Un servidor en rack compartido por varios usuarios queda en zona gris. Antes de comprar B conviene pedir concepto a la Oficina Asesora Jurídica.</td><td class="n">$0, con riesgo</td></tr>
+    <tr><td>CUDA y contenedores NGC</td><td>CUDA no restringe el tipo de GPU ni el lugar de uso<sup class="ref"><a href="#f16">16</a></sup>. La licencia de los contenedores NGC permite que una institución académica dé acceso a sus estudiantes y empleados.</td><td class="n">$0</td></tr>
+    <tr><td>Particiones MIG (A)</td><td>No requieren licencia. Sí requieren controlador R575 o posterior, vBIOS 98.02.6A o posterior y cambiar la tarjeta a modo cómputo con DisplayModeSelector, que NVIDIA entrega previa solicitud. <b>Exigir la versión de vBIOS en la ficha técnica</b>: hay tarjetas que llegan con una versión anterior<sup class="ref"><a href="#f18">18</a></sup>.</td><td class="n">$0</td></tr>
+    <tr><td>vGPU y NVIDIA AI Enterprise</td><td>No se necesitan para este uso. La Max-Q no admite vGPU (solo la Server Edition). AI Enterprise es opcional: 1.125 USD por GPU al año con precio educativo<sup class="ref"><a href="#f19">19</a></sup>.</td><td class="n">Opcional</td></tr>
+    <tr><td>Sistema operativo y servicios</td><td>Ubuntu Server, Slurm, Docker Engine, Kubernetes, NVIDIA Container Toolkit, vLLM, Ollama, JupyterHub, Prometheus y Grafana son de código abierto. Ubuntu Pro es opcional: su plan gratuito es solo para uso personal.</td><td class="n">$0</td></tr>
+    <tr><td>Interfaz de chat</td><td>Open WebUI, desde la versión 0.6.6, prohíbe quitar su marca si el servicio tiene más de 50 usuarios en 30 días<sup class="ref"><a href="#f20">20</a></sup>. Se puede usar sin costo si se conserva la marca.</td><td class="n">$0</td></tr>
+    <tr><td>Administración remota (A)</td><td>El controlador ASMB11-iKVM del servidor trae consola remota. No hay evidencia de que requiera licencia, pero conviene que ASUS lo confirme por escrito.</td><td class="n">$0 (por confirmar)</td></tr>
+    <tr><td>Modelos de IA</td><td>gpt-oss (Apache 2.0), Qwen3, Mistral Small (Apache 2.0) y DeepSeek-R1 (MIT) se usan sin condiciones especiales. Llama 3.3: si se ofrece a usuarios, mostrar «Built with Llama» e incluir la licencia; los modelos derivados que se publiquen deben llevar un nombre que empiece por «Llama»<sup class="ref"><a href="#f21">21</a></sup>. Mistral Large 2411 solo admite uso de investigación.</td><td class="n">$0</td></tr>
+    <tr><td>Software no previsto</td><td>Solo si se decide usarlo: Windows Server (desde 1.176 USD por 16 núcleos, más licencias por usuario) o MATLAB (con la licencia de campus de la UD).</td><td class="n">Según uso</td></tr>
+  </tbody>
+</table>
+
+<h3>8.2 Requisitos aparte del software</h3>
+<table>
+  <thead><tr><th>Concepto</th><th>Qué se requiere</th><th>Responsable</th></tr></thead>
+  <tbody>
+    <tr><td>Exportación desde EE. UU.</td><td>Colombia no necesita licencia para estas GPU. El proveedor puede pedir a la UD un certificado de usuario final con cláusula de no reexportación<sup class="ref"><a href="#f22">22</a></sup>.</td><td>Proveedor; la UD firma</td></tr>
+    <tr><td>Importación</td><td>Arancel del 0 % para servidores, tarjetas y procesadores; el IVA lo paga el importador. Exigir equipo nuevo: lo usado o remanufacturado requiere licencia previa (Decreto 925 de 2013).</td><td>Proveedor</td></tr>
+    <tr><td>RETIE (Res. 40284 de 2026)</td><td>La UPS, sus baterías, la PDU y los cables deben tener certificado de conformidad RETIE<sup class="ref"><a href="#f23">23</a></sup>. El servidor y su fuente no lo necesitan.</td><td>Proveedor</td></tr>
+    <tr><td>Circuito de 220 V</td><td>Lo construye un técnico o ingeniero electricista con matrícula profesional vigente (CONTE o COPNIA), que firma la declaración de cumplimiento del RETIE. Por su tamaño no requiere dictamen de inspección. Puesta a tierra según NTC 2050<sup class="ref"><a href="#f23">23</a></sup>.</td><td>UD</td></tr>
+    <tr><td>Seguridad</td><td>Extintor de CO₂ o agente limpio, clase C, en el cuarto (Res. 2400 de 1979). Los trabajos eléctricos se hacen con ARL y permiso de trabajo.</td><td>UD y contratista</td></tr>
+    <tr><td>Fin de vida</td><td>El equipo se da de baja y se entrega gratis al sistema de recolección del productor (Ley 1672 de 2013, Decreto 284 de 2018). Las baterías de la UPS son residuo peligroso: incluir en el contrato su devolución al proveedor.</td><td>UD y proveedor</td></tr>
+    <tr><td>Garantía</td><td>Quedar cubiertos por el contrato y la póliza de calidad, no por el Estatuto del Consumidor, que no protege con claridad a una entidad pública. El proveedor debe ser el punto único de garantía. En B, los fabricantes de GeForce cubren «uso normal», y el uso 24/7 en rack puede dar lugar a reclamos.</td><td>Proveedor</td></tr>
+    <tr><td>Datos personales</td><td>Si se procesan datos de personas: autorización de los titulares, registro de las bases en el RNBD de la SIC (Ley 1581 de 2012; Res. 432 de 2016 de la UD) y la Circular 002 de 2024 de la SIC sobre IA. Con personas, aval del comité de ética.</td><td>Investigador y UD</td></tr>
+  </tbody>
+</table>
+
+<h3>8.3 Trámites en la Universidad</h3>
+<table>
+  <thead><tr><th>Trámite</th><th>Qué se requiere</th></tr></thead>
+  <tbody>
+    <tr><td>Modalidad</td><td>La modalidad de contratación depende del valor en SMMLV (Acuerdo 03 de 2015, art. 18; Res. 262 de 2015)<sup class="ref"><a href="#f24">24</a></sup>. No se puede fraccionar la compra.</td></tr>
+    <tr><td>Plan Anual de Adquisiciones</td><td>La compra debe estar en el plan. Si no está, se pide la modificación a la Vicerrectoría Administrativa.</td></tr>
+    <tr><td>Estudio previo</td><td>Formato GC-PR-003-FR-008: necesidad, ficha técnica, análisis del sector, valor, garantías y matriz de riesgos. Estudio de mercado con al menos 3 cotizaciones.</td></tr>
+    <tr><td>Presupuesto y SECOP II</td><td>CDP antes de contratar y CRP después de firmar. Publicar en SECOP II cada documento dentro de los 3 días siguientes (Res. 008 de 2021).</td></tr>
+    <tr><td>Pólizas del proveedor</td><td>Valores usuales en la UD: cumplimiento del 10 al 20 % y calidad y correcto funcionamiento del 20 %, vigente entre 12 meses y 2 años después del recibo.</td></tr>
+    <tr><td>Red de Datos UDNet</td><td>No hay norma que exija su concepto, pero si el equipo va a su centro de datos hay que acordar rieles, IP y firewall. Su especificación de servidores de 2024 pedía garantía de 3 años, 7×24, con respuesta en 4 horas.</td></tr>
+    <tr><td>Recibo</td><td>El supervisor del contrato firma el acta de recibo a satisfacción y tramita el ingreso a Almacén e Inventarios y la placa<sup class="ref"><a href="#f25">25</a></sup>. Con eso queda incluido en la póliza todo riesgo de la UD.</td></tr>
+    <tr><td>Devolución del IVA</td><td>Se tramita cada dos meses ante la DIAN, desde la Rectoría y Recursos Financieros. La factura debe salir a nombre de la UD con el IVA discriminado<sup class="ref"><a href="#f26">26</a></sup>.</td></tr>
+    <tr><td>Propiedad intelectual</td><td>El Acuerdo 004 de 2012 define cuándo son de la UD los modelos, el software y los datos producidos. El solo uso de equipos de cómputo no cuenta como uso de recursos de la UD (art. 7, par. 2a). En proyectos financiados se firma antes un acta de propiedad intelectual<sup class="ref"><a href="#f27">27</a></sup>.</td></tr>
+  </tbody>
+</table>
+
+<h2><span>9</span> Fuentes</h2>
+<ol class="fuentes">
+  <li id="f1">RTX PRO 6000 Max-Q 96 GB: <a href="https://tauretcomputadores.com/product/tarjeta-grafica-profesional-pny-nvidia-rtx-pro-6000-blackwell-max-q-workstation-edition-96gb-gddr7-ventilador-unico">Tauret Computadores</a>.</li>
+  <li id="f2">RTX 5090 32 GB: <a href="https://enjoyvideogames.com.co/product/tarjeta-de-video-msi-gaming-geforce-rtx-5090-32gb-oc/">Enjoy Videogames</a>; <a href="https://tauretcomputadores.com/product/tarjeta-de-video-asus-tuf-gaming-geforce-rtx-5090-gddr7-32gb">Tauret Computadores</a>.</li>
+  <li id="f3">RAM DDR5 RDIMM ECC de 64 GB: <a href="https://systorecolombia.com/111-memorias-ddr5">Systore Colombia</a>.</li>
+  <li id="f4">Placa ASUS Pro WS TRX50-SAGE WiFi: <a href="https://tauretcomputadores.com/product/board-asus-prime-pro-ws-trx50-sage-wifi-socket-str5">Tauret Computadores</a>.</li>
+  <li id="f5">Fuente Seasonic PRIME PX-2200: <a href="https://www.dottechnology.co/producto/fuente-de-poder-seasonic-prime-px-atx-3-1-2200w-80-plus-platinum-220v/">Dot Technology</a>.</li>
+  <li id="f6">Chasis rack 4U EATX: <a href="https://listado.mercadolibre.com.co/chasis-rack-servidor">Mercado Libre</a>. Disipador Arctic Freezer 4U-M: <a href="https://cometware.com/tienda/arctic-freezer-4u-m/">Cometware</a>.</li>
+  <li id="f7">UPS Powest 3 kVA rack 220 V: <a href="https://www.apcomputadores.com/producto/ups-online-powest-3kva-rack/">AP Computadores</a>. PDU Tripp Lite con 4 tomas C19: <a href="https://listado.mercadolibre.com.co/pdu-rack">Mercado Libre</a>.</li>
+  <li id="f8">* ASUS ESC4000A-E12-26WGP con 2 fuentes de 2.600 W: <a href="https://mitxpc.com/products/esc4000a-e12-26wgp">MITXPC</a>.</li>
+  <li id="f9">* AMD EPYC 9135: <a href="https://www.pcnation.com/amd-100-000001150-nt9957">PCNation</a>; <a href="https://www.cdw.com/product/amd-epyc-9135-server-cpu/9098366">CDW</a>.</li>
+  <li id="f10">* AMD Ryzen Threadripper 9960X: <a href="https://www.microcenter.com/product/698409/amd-ryzen-threadripper-9960x-shimada-peak-42ghz-24-core-str5-boxed-processor-heatsink-not-included">Micro Center</a>; <a href="https://www.bestbuy.com/product/amd-ryzen-threadripper-9960x-24-core-48-thread-4-2-ghz-5-4-ghz-max-boost-socket-str5-pci-express-5-0-desktop-processor-black/JXKQHH5L23">Best Buy</a>.</li>
+  <li id="f11">* SSD Kingston DC2000B 480 GB: <a href="https://www.zoro.com/kingston-480g-dc2000b-pcie-40-m2-2280-enterprise-ssd-sedc2000bm8480g/i/G321707265/">Zoro</a>; <a href="https://www.cdw.com/product/kingston-480gb-dc2000b-pcie-4.0-m.2-2280-enterprise-ssd/8012697">CDW</a>. Samsung PM9A3 3,84 TB: <a href="https://aaawave.com/products/samsung-pm9a3-3-84tb-u-2-gen4-nvme-2-5-enterprise-solid-state-drive-mzql23t8hcls-00a07">AAAwave</a>; <a href="https://www.newegg.com/samsung-pm9a3-3-84tb/p/2U3-0005-000J0">Newegg</a>.</li>
+  <li id="f12">TRM del 8 de octubre de 2026: <a href="https://www.capitalcolombia.com/sec-trm_precio_dolar_en_colombia">Capital Colombia</a>, 3.238,88.</li>
+  <li id="f13">Estampillas: UD, <a href="https://odi.udistrital.edu.co/sites/cidc/files/documentos-generales-PDF/2021-07/Oficio%20Tesoreria%20Directrices%20Retenciones.pdf">División de Recursos Financieros</a>.</li>
+  <li id="f14">Tarifa de energía: <a href="https://www.enel.com.co/content/dam/enel-co/español/personas/1-17-1/2026/pliego-tarifario-digital-junio-2026.pdf">Enel Colombia, junio de 2026</a>.</li>
+  <li id="f15">Fichas técnicas: <a href="https://dlcdnets.asus.com/pub/ASUS/server/ESC4000A-E12/Datasheet/DataSheet_ESC4000A-E12_20260130.pdf">ASUS ESC4000A-E12</a>, <a href="https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-6000-max-q/workstation-datasheet-blackwell-rtx-pro-6000-max-q-nvidia-us-5349650-web.pdf">RTX PRO 6000 Max-Q</a>, <a href="https://www.club386.com/nvidia-geforce-rtx-5090-review/">RTX 5090</a>, <a href="https://www.hpe.com/us/en/product-catalog/options/pip.specifications.processors.1014849428.html">EPYC 9135</a> y <a href="https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-threadripper/ryzen-threadripper-9000-series/amd-ryzen-threadripper-9960x.html">Threadripper 9960X</a>.</li>
+  <li id="f16">Licencias NVIDIA: <a href="https://www.nvidia.com/en-us/drivers/nvidia-license/">controlador</a> y <a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA</a>; contenedores <a href="https://developer.download.nvidia.com/licenses/NVIDIA_Deep_Learning_Container_License.pdf">NGC</a>.</li>
+  <li id="f17">Licencia del controlador GeForce: <a href="https://www.nvidia.com/en-us/drivers/geforce-license/">NVIDIA</a>, §2.8. Declaración de NVIDIA: <a href="https://www.theregister.com/2018/01/03/nvidia_server_gpus/">The Register</a>, enero de 2018.</li>
+  <li id="f18">MIG: <a href="https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/getting-started-with-mig.html">guía de NVIDIA</a>; <a href="https://forums.developer.nvidia.com/t/mig-support-on-rtx-pro-6000-blackwell/334906?page=4">foro de NVIDIA</a>.</li>
+  <li id="f19">Precios: <a href="https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html">NVIDIA AI Enterprise</a> y <a href="https://docs.nvidia.com/vgpu/packaging-pricing-licensing-guide/latest">vGPU</a>.</li>
+  <li id="f20">Licencia de <a href="https://docs.openwebui.com/license/">Open WebUI</a>.</li>
+  <li id="f21">Licencias de <a href="https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_3/LICENSE">Llama 3.3</a> y <a href="https://huggingface.co/openai/gpt-oss-120b">gpt-oss</a>.</li>
+  <li id="f22">Exportación: <a href="https://www.bis.gov/media/documents/bis-guidance-may-31-2026.pdf">BIS, guía del 31 de mayo de 2026</a>.</li>
+  <li id="f23">RETIE, Res. 40284 de 2026: <a href="https://www.minenergia.gov.co/documents/15920/Libro-2-Resolucion-40284-23-06-2026.pdf">Libro 2</a> (productos) y <a href="https://www.minenergia.gov.co/documents/15921/Libro-3-Resolucion-40284-23-06-2026.pdf">Libro 3</a> (instalaciones).</li>
+  <li id="f24">UD: <a href="http://sgral.udistrital.edu.co/xdata/csu/acu_2015-03.pdf">Acuerdo 03 de 2015</a> y <a href="https://sgral.udistrital.edu.co/xdata/rec/res_2015-262.pdf">Res. 262 de 2015</a>.</li>
+  <li id="f25">UD: <a href="https://sgral.udistrital.edu.co/xdata/rec/res_2016-629.pdf">Manual de Supervisión, Res. 629 de 2016</a>.</li>
+  <li id="f26">Devolución del IVA: <a href="https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_14232_2023.htm">DIAN, Concepto 14232 de 2023</a>.</li>
+  <li id="f27">UD: <a href="https://sgral.udistrital.edu.co/xdata/csu/acu_2012-004.pdf">Acuerdo 004 de 2012</a> y <a href="https://sgral.udistrital.edu.co/xdata/rec/res_2016-432.pdf">Res. 432 de 2016</a>.</li>
+</ol>
+
+</body>
+</html>
